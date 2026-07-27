@@ -1,0 +1,74 @@
+{
+ "creation": "2026-07-26 17:15:00.000000",
+ "docstatus": 0,
+ "doctype": "Workflow",
+ "document_type": "Maintenance Request",
+ "is_active": 1,
+ "name": "Maintenance Workflow",
+ "owner": "Administrator",
+ "states": [
+  {
+   "allow_edit": "System Manager",
+   "doc_status": "0",
+   "state": "Reported",
+   "update_field": "status",
+   "update_value": "Reported"
+  },
+  {
+   "allow_edit": "Tourism Officer",
+   "doc_status": "0",
+   "state": "Approved",
+   "update_field": "status",
+   "update_value": "Approved"
+  },
+  {
+   "allow_edit": "Tourism Officer",
+   "doc_status": "0",
+   "state": "Assigned",
+   "update_field": "status",
+   "update_value": "Assigned"
+  },
+  {
+   "allow_edit": "Maintenance Officer",
+   "doc_status": "0",
+   "state": "In Progress",
+   "update_field": "status",
+   "update_value": "In Progress"
+  },
+  {
+   "allow_edit": "Maintenance Officer",
+   "doc_status": "0",
+   "state": "Completed",
+   "update_field": "status",
+   "update_value": "Completed"
+  }
+ ],
+ "transitions": [
+  {
+   "action": "Approve Request",
+   "allowed": "Tourism Officer",
+   "next_state": "Approved",
+   "state": "Reported"
+  },
+  {
+   "action": "Assign Staff",
+   "allowed": "Tourism Officer",
+   "next_state": "Assigned",
+   "state": "Approved"
+  },
+  {
+   "action": "Start Resolution",
+   "allowed": "Maintenance Officer",
+   "next_state": "In Progress",
+   "state": "Assigned"
+  },
+  {
+   "action": "Mark Completed",
+   "allowed": "Maintenance Officer",
+   "next_state": "Completed",
+   "state": "In Progress"
+  }
+ ],
+ "workflow_name": "Maintenance Workflow",
+ "workflow_state_field": "workflow_state"
+}

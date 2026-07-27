@@ -1,0 +1,17 @@
+{
+ "chart_name": "Severity Distribution",
+ "chart_type": "Group By",
+ "creation": "2026-07-26 17:35:00.000000",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart",
+ "document_type": "Emergency Alert",
+ "group_by_based_on": "severity",
+ "group_by_type": "Count",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "module": "Tourism Operations",
+ "name": "Severity Distribution",
+ "owner": "Administrator",
+ "type": "Donut"
+}

@@ -1,0 +1,18 @@
+{
+ "aggregate_function_based_on": "",
+ "creation": "2026-07-26 19:35:00.000000",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "document_type": "Complaint",
+ "filters_json": "[]",
+ "function": "Count",
+ "idx": 0,
+ "is_standard": 1,
+ "label": "Complaints Pending More Than 3 Days",
+ "module": "Tourism Operations",
+ "name": "Complaints Pending More Than 3 Days",
+ "owner": "Administrator",
+ "show_percentage_stats": 0,
+ "type": "Custom",
+ "method": "tourism_operations.tourism_operations.api.get_complaints_pending_over_3_days"
+}

@@ -1,0 +1,18 @@
+{
+ "aggregate_function_based_on": "revenue_generated",
+ "creation": "2026-07-26 18:15:00.000000",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "document_type": "Visitor Statistics",
+ "filters_json": "[]",
+ "function": "Sum",
+ "idx": 0,
+ "is_standard": 1,
+ "label": "Revenue Today",
+ "module": "Tourism Operations",
+ "name": "Revenue Today",
+ "owner": "Administrator",
+ "show_percentage_stats": 0,
+ "type": "Custom",
+ "method": "tourism_operations.tourism_operations.api.get_revenue_today"
+}

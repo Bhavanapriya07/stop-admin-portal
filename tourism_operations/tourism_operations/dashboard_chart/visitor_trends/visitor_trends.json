@@ -1,0 +1,18 @@
+{
+ "chart_name": "Visitor Trends",
+ "chart_type": "Group By",
+ "creation": "2026-07-26 15:45:00.000000",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart",
+ "document_type": "Visitor Statistics",
+ "group_by_based_on": "date",
+ "aggregate_function_based_on": "visitor_count",
+ "group_by_type": "Sum",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "module": "Tourism Operations",
+ "name": "Visitor Trends",
+ "owner": "Administrator",
+ "type": "Line"
+}

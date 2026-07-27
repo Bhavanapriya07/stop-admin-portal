@@ -1,0 +1,232 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:VS-{YYYY}-{MM}-{####}",
+ "creation": "2026-07-26 18:15:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "general_info_tab",
+  "attraction",
+  "date",
+  "visitor_count",
+  "maximum_capacity",
+  "capacity_utilization",
+  "data_source",
+  "special_day",
+  "breakdown_tab",
+  "domestic_visitors",
+  "international_visitors",
+  "student_visitors",
+  "senior_citizens",
+  "children",
+  "group_visitors",
+  "revenue_tab",
+  "entry_fee",
+  "revenue_generated",
+  "crowd_analysis_tab",
+  "peak_hour",
+  "average_stay_duration",
+  "crowd_level",
+  "system_tab",
+  "recorded_by",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_info_tab",
+   "fieldtype": "Tab Break",
+   "label": "General Information"
+  },
+  {
+   "fieldname": "attraction",
+   "fieldtype": "Link",
+   "in_global_search": 1,
+   "label": "Attraction",
+   "options": "Attraction",
+   "reqd": 1
+  },
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "in_global_search": 1,
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "visitor_count",
+   "fieldtype": "Int",
+   "label": "Visitor Count",
+   "reqd": 1
+  },
+  {
+   "fieldname": "maximum_capacity",
+   "fieldtype": "Int",
+   "label": "Maximum Capacity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "capacity_utilization",
+   "fieldtype": "Float",
+   "label": "Capacity Utilization (%)",
+   "read_only": 1
+  },
+  {
+   "default": "Manual Entry",
+   "fieldname": "data_source",
+   "fieldtype": "Select",
+   "label": "Data Source",
+   "options": "Manual Entry\nTicket Counter\nQR Scan\nIoT Counter\nImported\nEstimated",
+   "reqd": 1
+  },
+  {
+   "default": "Normal Day",
+   "fieldname": "special_day",
+   "fieldtype": "Select",
+   "label": "Special Day",
+   "options": "Normal Day\nWeekend\nPublic Holiday\nFestival\nSchool Tour\nGovernment Event\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "breakdown_tab",
+   "fieldtype": "Tab Break",
+   "label": "Visitor Breakdown"
+  },
+  {
+   "fieldname": "domestic_visitors",
+   "fieldtype": "Int",
+   "label": "Domestic Visitors"
+  },
+  {
+   "fieldname": "international_visitors",
+   "fieldtype": "Int",
+   "label": "International Visitors"
+  },
+  {
+   "fieldname": "student_visitors",
+   "fieldtype": "Int",
+   "label": "Student Visitors"
+  },
+  {
+   "fieldname": "senior_citizens",
+   "fieldtype": "Int",
+   "label": "Senior Citizens"
+  },
+  {
+   "fieldname": "children",
+   "fieldtype": "Int",
+   "label": "Children"
+  },
+  {
+   "fieldname": "group_visitors",
+   "fieldtype": "Int",
+   "label": "Group Visitors"
+  },
+  {
+   "fieldname": "revenue_tab",
+   "fieldtype": "Tab Break",
+   "label": "Revenue"
+  },
+  {
+   "fieldname": "entry_fee",
+   "fieldtype": "Currency",
+   "label": "Entry Fee",
+   "read_only": 1
+  },
+  {
+   "fieldname": "revenue_generated",
+   "fieldtype": "Currency",
+   "label": "Revenue Generated",
+   "read_only": 1
+  },
+  {
+   "fieldname": "crowd_analysis_tab",
+   "fieldtype": "Tab Break",
+   "label": "Crowd Analysis"
+  },
+  {
+   "fieldname": "peak_hour",
+   "fieldtype": "Data",
+   "label": "Peak Hour"
+  },
+  {
+   "fieldname": "average_stay_duration",
+   "fieldtype": "Float",
+   "label": "Average Stay Duration"
+  },
+  {
+   "fieldname": "crowd_level",
+   "fieldtype": "Select",
+   "label": "Crowd Level",
+   "options": "Low\nModerate\nHigh\nCritical",
+   "read_only": 1
+  },
+  {
+   "fieldname": "system_tab",
+   "fieldtype": "Tab Break",
+   "label": "System"
+  },
+  {
+   "fieldname": "recorded_by",
+   "fieldtype": "Link",
+   "label": "Recorded By",
+   "options": "Staff"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  }
+ ],
+ "idx": 0,
+ "is_submittable": 0,
+ "module": "Tourism Operations",
+ "name": "Visitor Statistics",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Tourism Officer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "import": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Staff",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "attraction,date,visitor_count,crowd_level",
+ "sort_field": "date",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

@@ -1,0 +1,74 @@
+{
+ "creation": "2026-07-26 15:40:00.000000",
+ "docstatus": 0,
+ "doctype": "Workflow",
+ "document_type": "Complaint",
+ "is_active": 1,
+ "name": "Complaint Workflow",
+ "owner": "Administrator",
+ "states": [
+  {
+   "allow_edit": "System Manager",
+   "doc_status": "0",
+   "state": "New",
+   "update_field": "status",
+   "update_value": "New"
+  },
+  {
+   "allow_edit": "Tourism Officer",
+   "doc_status": "0",
+   "state": "Assigned",
+   "update_field": "status",
+   "update_value": "Assigned"
+  },
+  {
+   "allow_edit": "Maintenance Officer",
+   "doc_status": "0",
+   "state": "In Progress",
+   "update_field": "status",
+   "update_value": "In Progress"
+  },
+  {
+   "allow_edit": "Maintenance Officer",
+   "doc_status": "0",
+   "state": "Resolved",
+   "update_field": "status",
+   "update_value": "Resolved"
+  },
+  {
+   "allow_edit": "Tourism Officer",
+   "doc_status": "0",
+   "state": "Closed",
+   "update_field": "status",
+   "update_value": "Closed"
+  }
+ ],
+ "transitions": [
+  {
+   "action": "Assign Officer",
+   "allowed": "Tourism Officer",
+   "next_state": "Assigned",
+   "state": "New"
+  },
+  {
+   "action": "Start Resolution",
+   "allowed": "Maintenance Officer",
+   "next_state": "In Progress",
+   "state": "Assigned"
+  },
+  {
+   "action": "Submit Resolution",
+   "allowed": "Maintenance Officer",
+   "next_state": "Resolved",
+   "state": "In Progress"
+  },
+  {
+   "action": "Close Complaint",
+   "allowed": "Tourism Officer",
+   "next_state": "Closed",
+   "state": "Resolved"
+  }
+ ],
+ "workflow_name": "Complaint Workflow",
+ "workflow_state_field": "workflow_state"
+}

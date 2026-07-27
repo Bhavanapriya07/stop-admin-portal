@@ -1,0 +1,19 @@
+{
+ "chart_name": "Emergency Alert Severity",
+ "chart_type": "Group By",
+ "creation": "2026-07-26 19:35:00.000000",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart",
+ "document_type": "Emergency Alert",
+ "group_by_based_on": "severity",
+ "group_by_type": "Count",
+ "aggregate_function_based_on": "",
+ "filters_json": "[]",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "module": "Tourism Operations",
+ "name": "Emergency Alert Severity",
+ "owner": "Administrator",
+ "type": "Donut"
+}

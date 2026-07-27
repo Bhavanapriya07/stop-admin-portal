@@ -1,0 +1,17 @@
+{
+ "chart_name": "Complaint Status",
+ "chart_type": "Group By",
+ "creation": "2026-07-26 15:40:00.000000",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart",
+ "document_type": "Complaint",
+ "group_by_based_on": "status",
+ "group_by_type": "Count",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "module": "Tourism Operations",
+ "name": "Complaint Status",
+ "owner": "Administrator",
+ "type": "Donut"
+}

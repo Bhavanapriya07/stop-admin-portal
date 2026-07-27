@@ -1,0 +1,17 @@
+{
+ "chart_name": "Maintenance Category Distribution",
+ "chart_type": "Group By",
+ "creation": "2026-07-26 17:15:00.000000",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart",
+ "document_type": "Maintenance Request",
+ "group_by_based_on": "category",
+ "group_by_type": "Count",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "module": "Tourism Operations",
+ "name": "Maintenance Category Distribution",
+ "owner": "Administrator",
+ "type": "Bar"
+}

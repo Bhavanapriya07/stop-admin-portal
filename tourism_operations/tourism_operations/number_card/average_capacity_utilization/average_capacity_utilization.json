@@ -1,0 +1,18 @@
+{
+ "aggregate_function_based_on": "capacity_utilization",
+ "creation": "2026-07-26 18:15:00.000000",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "document_type": "Visitor Statistics",
+ "filters_json": "[]",
+ "function": "Average",
+ "idx": 0,
+ "is_standard": 1,
+ "label": "Average Capacity Utilization",
+ "module": "Tourism Operations",
+ "name": "Average Capacity Utilization",
+ "owner": "Administrator",
+ "show_percentage_stats": 0,
+ "type": "Document Type",
+ "method": ""
+}

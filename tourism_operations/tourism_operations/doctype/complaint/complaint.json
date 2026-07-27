@@ -1,0 +1,235 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:COMP-{YYYY}-{MM}-{####}",
+ "creation": "2026-07-26 15:40:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "general_info_tab",
+  "complaint_title",
+  "complaint_type",
+  "description",
+  "photo",
+  "location_tab",
+  "related_attraction",
+  "related_business",
+  "latitude",
+  "longitude",
+  "ward_or_panchayat",
+  "tourist_info_tab",
+  "registered_tourist",
+  "guest_name",
+  "phone_number",
+  "email",
+  "submission_source",
+  "operations_tab",
+  "priority",
+  "status",
+  "assigned_officer",
+  "resolution_notes",
+  "system_tab",
+  "resolved_date",
+  "resolution_time"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_info_tab",
+   "fieldtype": "Tab Break",
+   "label": "General Information"
+  },
+  {
+   "fieldname": "complaint_title",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "label": "Complaint Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "complaint_type",
+   "fieldtype": "Select",
+   "in_global_search": 1,
+   "label": "Complaint Type",
+   "options": "Cleanliness\nInfrastructure\nParking\nSafety\nCrowd\nStaff Behaviour\nBusiness\nEnvironment\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description",
+   "reqd": 1
+  },
+  {
+   "fieldname": "photo",
+   "fieldtype": "Attach Image",
+   "label": "Photo"
+  },
+  {
+   "fieldname": "location_tab",
+   "fieldtype": "Tab Break",
+   "label": "Location"
+  },
+  {
+   "fieldname": "related_attraction",
+   "fieldtype": "Link",
+   "label": "Related Attraction",
+   "options": "Attraction"
+  },
+  {
+   "fieldname": "related_business",
+   "fieldtype": "Link",
+   "label": "Related Business",
+   "options": "Business"
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude"
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude"
+  },
+  {
+   "fieldname": "ward_or_panchayat",
+   "fieldtype": "Data",
+   "label": "Ward / Panchayat"
+  },
+  {
+   "fieldname": "tourist_info_tab",
+   "fieldtype": "Tab Break",
+   "label": "Tourist Information"
+  },
+  {
+   "fieldname": "registered_tourist",
+   "fieldtype": "Link",
+   "label": "Registered Tourist",
+   "options": "Tourist"
+  },
+  {
+   "fieldname": "guest_name",
+   "fieldtype": "Data",
+   "label": "Guest Name"
+  },
+  {
+   "fieldname": "phone_number",
+   "fieldtype": "Phone",
+   "label": "Phone Number"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email"
+  },
+  {
+   "default": "Tourist Portal",
+   "fieldname": "submission_source",
+   "fieldtype": "Select",
+   "label": "Submission Source",
+   "options": "Tourist Portal\nAdmin\nPhone\nEmail",
+   "reqd": 1
+  },
+  {
+   "fieldname": "operations_tab",
+   "fieldtype": "Tab Break",
+   "label": "Operations"
+  },
+  {
+   "default": "Medium",
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Priority",
+   "options": "Low\nMedium\nHigh\nCritical",
+   "reqd": 1
+  },
+  {
+   "default": "New",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "New\nAssigned\nIn Progress\nResolved\nClosed",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "assigned_officer",
+   "fieldtype": "Link",
+   "label": "Assigned Officer",
+   "options": "Staff"
+  },
+  {
+   "fieldname": "resolution_notes",
+   "fieldtype": "Small Text",
+   "label": "Resolution Notes"
+  },
+  {
+   "fieldname": "system_tab",
+   "fieldtype": "Tab Break",
+   "label": "System"
+  },
+  {
+   "fieldname": "resolved_date",
+   "fieldtype": "Datetime",
+   "label": "Resolved Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resolution_time",
+   "fieldtype": "Duration",
+   "label": "Resolution Time",
+   "read_only": 1
+  }
+ ],
+ "idx": 0,
+ "is_submittable": 0,
+ "module": "Tourism Operations",
+ "name": "Complaint",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Tourism Officer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "import": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Maintenance Officer",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "complaint_title,complaint_type,priority,status,assigned_officer",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

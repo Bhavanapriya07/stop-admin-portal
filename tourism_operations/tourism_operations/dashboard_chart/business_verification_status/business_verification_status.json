@@ -1,0 +1,19 @@
+{
+ "chart_name": "Business Verification Status",
+ "chart_type": "Group By",
+ "creation": "2026-07-26 19:35:00.000000",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart",
+ "document_type": "Business",
+ "group_by_based_on": "registration_status",
+ "group_by_type": "Count",
+ "aggregate_function_based_on": "",
+ "filters_json": "[]",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "module": "Tourism Operations",
+ "name": "Business Verification Status",
+ "owner": "Administrator",
+ "type": "Pie"
+}

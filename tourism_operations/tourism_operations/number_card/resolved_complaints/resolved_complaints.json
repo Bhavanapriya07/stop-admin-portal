@@ -1,0 +1,17 @@
+{
+ "aggregate_function_based_on": "",
+ "creation": "2026-07-26 15:40:00.000000",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "document_type": "Complaint",
+ "filters_json": "[[\"Complaint\",\"status\",\"=\",\"Resolved\",false]]",
+ "function": "Count",
+ "idx": 0,
+ "is_standard": 1,
+ "label": "Resolved Complaints",
+ "module": "Tourism Operations",
+ "name": "Resolved Complaints",
+ "owner": "Administrator",
+ "show_percentage_stats": 0,
+ "type": "Document Type"
+}

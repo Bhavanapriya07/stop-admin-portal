@@ -1,0 +1,17 @@
+{
+ "aggregate_function_based_on": "",
+ "creation": "2026-07-26 17:15:00.000000",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "document_type": "Maintenance Request",
+ "filters_json": "[[\"Maintenance Request\",\"priority\",\"=\",\"Critical\",false],[\"Maintenance Request\",\"status\",\"!=\",\"Completed\",false]]",
+ "function": "Count",
+ "idx": 0,
+ "is_standard": 1,
+ "label": "Critical Maintenance",
+ "module": "Tourism Operations",
+ "name": "Critical Maintenance",
+ "owner": "Administrator",
+ "show_percentage_stats": 0,
+ "type": "Document Type"
+}

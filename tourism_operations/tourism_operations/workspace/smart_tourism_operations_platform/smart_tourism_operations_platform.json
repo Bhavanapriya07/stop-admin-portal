@@ -1,0 +1,129 @@
+{
+ "charts": [],
+ "content": "[]",
+ "creation": "2026-07-20 00:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "icon": "map-pin",
+ "idx": 0,
+ "indicator_color": "cyan",
+ "is_hidden": 0,
+ "label": "Smart Tourism Operations Platform",
+ "links": [
+  {
+   "label": "Core Registries",
+   "type": "Card Header",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0
+  },
+  {
+   "label": "Attractions Hub",
+   "link_to": "Attraction",
+   "type": "Link",
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0
+  },
+  {
+   "label": "Approved Hidden Gems",
+   "link_to": "Attraction",
+   "type": "Link",
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "stats_filter": "{\"is_hidden_gem\": 1, \"approval_status\": \"Approved\"}"
+  },
+  {
+   "label": "Business Compliance",
+   "link_to": "Business",
+   "type": "Link",
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0
+  },
+  {
+   "label": "Events Schedule",
+   "link_to": "Event",
+   "type": "Link",
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0
+  },
+  {
+   "label": "Operational Control",
+   "type": "Card Header",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0
+  },
+  {
+   "label": "Tourist Complaints",
+   "link_to": "Complaint",
+   "type": "Link",
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0
+  },
+  {
+   "label": "Maintenance Management",
+   "link_to": "Maintenance Request",
+   "type": "Link",
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0
+  },
+  {
+   "label": "Emergency Alerts",
+   "link_to": "Emergency Alert",
+   "type": "Link",
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0
+  },
+  {
+   "label": "Visitor Statistics",
+   "link_to": "Visitor Statistics",
+   "type": "Link",
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0
+  }
+ ],
+ "module": "Tourism Operations",
+ "name": "Smart Tourism Operations Platform",
+ "number_cards": [],
+ "owner": "Administrator",
+ "public": 1,
+ "roles": [],
+ "shortcuts": [],
+ "title": "Smart Tourism Operations Platform"
+}

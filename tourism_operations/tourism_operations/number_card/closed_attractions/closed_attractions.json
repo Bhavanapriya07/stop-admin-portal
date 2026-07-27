@@ -1,0 +1,18 @@
+{
+ "aggregate_function_based_on": "",
+ "creation": "2026-07-26 19:35:00.000000",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "document_type": "Attraction",
+ "filters_json": "[[\"Attraction\",\"status\",\"=\",\"Closed\",false]]",
+ "function": "Count",
+ "idx": 0,
+ "is_standard": 1,
+ "label": "Closed Attractions",
+ "module": "Tourism Operations",
+ "name": "Closed Attractions",
+ "owner": "Administrator",
+ "show_percentage_stats": 0,
+ "type": "Document Type",
+ "method": ""
+}

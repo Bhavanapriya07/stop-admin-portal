@@ -1,0 +1,11 @@
+{
+ "creation": "2026-07-26 17:15:00.000000",
+ "docstatus": 0,
+ "doctype": "Report",
+ "is_standard": "Yes",
+ "module": "Tourism Operations",
+ "name": "Pending Maintenance Report",
+ "owner": "Administrator",
+ "ref_doctype": "Maintenance Request",
+ "report_type": "Script Report"
+}
