@@ -1,0 +1,10 @@
+# Copyright (c) 2026, Administrator and contributors
+# For license information, please see license.txt
+
+import frappe
+
+def execute(filters=None):
+	"""
+	Optional server side initialization script for STOP custom page.
+	"""
+	return []

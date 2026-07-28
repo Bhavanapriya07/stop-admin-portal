@@ -1,0 +1,380 @@
+/* ============================================================
+   STOP — Smart Tourism Operations Platform
+   Login Stylesheet (login.css)
+   ============================================================ */
+
+/* Splash Screen Overlay */
+.splash-overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+  color: var(--text-white);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+  padding: var(--s4);
+}
+
+.splash-overlay.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.splash-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 500px;
+}
+
+.splash-emblem {
+  width: 90px;
+  height: 90px;
+  margin-bottom: var(--s4);
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+}
+
+.splash-title-kerala {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-white-muted);
+  margin-bottom: var(--s2);
+  font-family: var(--font-display);
+}
+
+.splash-title-stop {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: var(--s1);
+  font-family: var(--font-display);
+  letter-spacing: -0.5px;
+}
+
+.splash-title-sub {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-white-muted);
+  margin-bottom: var(--s4);
+}
+
+.splash-panchayat {
+  font-size: 14px;
+  font-weight: 500;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: var(--s3);
+  width: 80%;
+  color: var(--text-white-muted);
+}
+
+.splash-loader-bar {
+  width: 140px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  margin-top: var(--s5);
+  overflow: hidden;
+  position: relative;
+}
+
+.splash-loader-progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 10px;
+  animation: loadProgress 2.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes loadProgress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+/* Login Page Layout */
+.login-page-body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-light);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.05) 0px, transparent 50%);
+}
+
+.login-header-strip {
+  background: var(--primary-dark);
+  color: var(--text-white-muted);
+  font-size: 12px;
+  padding: 8px var(--s4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 3px solid var(--accent);
+}
+
+.login-header-strip .left {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.login-header-strip .emblem-mini {
+  width: 18px;
+  height: 18px;
+}
+
+.login-lang-select-strip {
+  display: flex;
+  gap: var(--s2);
+}
+
+.login-lang-btn {
+  background: transparent;
+  color: var(--text-white-muted);
+  border: none;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-fast);
+}
+
+.login-lang-btn.active {
+  background: var(--accent);
+  color: var(--text-white);
+}
+
+.login-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s4);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.login-card:hover {
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+}
+
+/* Card Branding Header */
+.login-card-brand-header {
+  background: linear-gradient(180deg, #F8FAFC 0%, #EDF2F7 100%);
+  border-bottom: 1px solid var(--border-color);
+  padding: var(--s4) var(--s4) var(--s3);
+  text-align: center;
+  position: relative;
+}
+
+.login-emblems-row {
+  display: flex;
+  justify-content: center;
+  gap: var(--s3);
+  margin-bottom: var(--s3);
+  align-items: center;
+}
+
+.login-emblem-kerala {
+  height: 52px;
+}
+
+.login-logo-stop {
+  height: 48px;
+}
+
+.login-card-brand-header h1 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  line-height: 1.2;
+}
+
+.login-card-brand-header h2 {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+.login-card-brand-header p {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Card Form Body */
+.login-card-body {
+  padding: var(--s4);
+}
+
+.login-form-group {
+  margin-bottom: var(--s3);
+}
+
+.login-form-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.login-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.login-input-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--text-faint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-input-field {
+  width: 100%;
+  padding: 10px 12px 10px 38px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  background-color: var(--bg-light);
+}
+
+.login-input-field:focus {
+  border-color: var(--primary);
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  outline: none;
+}
+
+.login-select-field {
+  width: 100%;
+  padding: 10px 12px 10px 38px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  background-color: var(--bg-light);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+}
+
+.login-select-field:focus {
+  border-color: var(--primary);
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  outline: none;
+}
+
+.login-form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  margin-top: -4px;
+  margin-bottom: var(--s4);
+}
+
+.login-forgot-link {
+  color: var(--primary-light);
+  font-weight: 500;
+}
+
+.login-forgot-link:hover {
+  text-decoration: underline;
+  color: var(--primary-dark);
+}
+
+.login-submit-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: var(--text-white);
+  padding: 11px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 14px;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(30, 63, 174, 0.15);
+  transition: var(--transition-fast);
+}
+
+.login-submit-btn:hover {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+  box-shadow: 0 6px 12px rgba(30, 63, 174, 0.2);
+  transform: translateY(-1px);
+}
+
+.login-submit-btn:active {
+  transform: translateY(0);
+}
+
+.login-error-msg {
+  background-color: var(--danger-bg);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: #B91C1C;
+  padding: var(--s2) var(--s3);
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  margin-bottom: var(--s3);
+  display: none;
+  font-weight: 500;
+}
+
+/* Footer Section */
+.login-footer {
+  text-align: center;
+  padding: var(--s4);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-color);
+  background-color: #FFFFFF;
+}
+
+.login-footer p {
+  margin-bottom: 2px;
+}
+
+/* Responsiveness */
+@media (max-width: 480px) {
+  .login-card {
+    border-radius: var(--radius-md);
+  }
+  .login-card-brand-header h1 {
+    font-size: 18px;
+  }
+  .splash-title-stop {
+    font-size: 26px;
+  }
+}

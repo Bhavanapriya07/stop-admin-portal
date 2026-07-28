@@ -1,0 +1,30 @@
+{
+ "creation": "2026-07-27 18:35:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "module": "Tourism Operations",
+ "idx": 0,
+ "modified": "2026-07-27 18:35:00.000000",
+ "modified_by": "Administrator",
+ "name": "stop-dashboard",
+ "owner": "Administrator",
+ "page_name": "stop-dashboard",
+ "title": "STOP Dashboard",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Tourism Administrator"
+  },
+  {
+   "role": "Tourism Officer"
+  },
+  {
+   "role": "Maintenance Officer"
+  },
+  {
+   "role": "Staff"
+  }
+ ]
+}

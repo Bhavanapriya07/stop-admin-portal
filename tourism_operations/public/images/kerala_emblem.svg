@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <circle cx="50" cy="50" r="46" fill="none" stroke="#D4AF37" stroke-width="3"/>
+  <circle cx="50" cy="50" r="41" fill="none" stroke="#1E3FAE" stroke-width="1.5"/>
+  <path d="M50 25 C45 25, 41 29, 41 34 C41 40, 48 43, 48 48 C48 53, 43 55, 43 59 C43 62, 46 64, 50 64 C54 64, 57 62, 57 59 C57 55, 52 53, 52 48 C52 43, 59 40, 59 34 C59 29, 55 25, 50 25 Z" fill="#FFFFFF" stroke="#1E3FAE" stroke-width="2"/>
+  <path d="M47 30 C45 32, 45 36, 47 38" fill="none" stroke="#1E3FAE" stroke-width="1"/>
+  <path d="M53 30 C55 32, 55 36, 53 38" fill="none" stroke="#1E3FAE" stroke-width="1"/>
+  <path d="M50 42 C48 44, 48 48, 50 50" fill="none" stroke="#1E3FAE" stroke-width="1"/>
+  <path d="M28 55 C22 55, 18 50, 18 44 C18 42, 19 40, 21 38 C23 36, 26 36, 27 38 C28 40, 29 42, 29 45 C32 47, 36 49, 39 48" fill="none" stroke="#1E3FAE" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M30 65 L28 48 C28 48, 25 48, 24 51 L24 65" fill="none" stroke="#1E3FAE" stroke-width="2" stroke-linecap="round"/>
+  <path d="M72 55 C78 55, 82 50, 82 44 C82 42, 81 40, 79 38 C77 36, 74 36, 73 38 C72 40, 71 42, 71 45 C68 47, 64 49, 61 48" fill="none" stroke="#1E3FAE" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M70 65 L72 48 C72 48, 75 48, 76 51 L76 65" fill="none" stroke="#1E3FAE" stroke-width="2" stroke-linecap="round"/>
+  <path d="M38 78 L62 78 C60 76, 60 74, 62 72 L38 72 C40 74, 40 76, 38 78 Z" fill="#D4AF37" stroke="#1E3FAE" stroke-width="1.5"/>
+  <circle cx="50" cy="75" r="5" fill="none" stroke="#1E3FAE" stroke-width="1"/>
+  <path d="M25 88 Q50 94 75 88" fill="none" stroke="none" id="textPath"/>
+  <text font-size="5" fill="#1E3FAE" font-weight="700" text-anchor="middle">
+    <textPath href="#textPath" startOffset="50%">GOVERNMENT OF KERALA</textPath>
+  </text>
+  <path d="M42 20 L45 14 L50 11 L55 14 L58 20 Z" fill="#D4AF37" stroke="#1E3FAE" stroke-width="1.5"/>
+  <circle cx="50" cy="15" r="1.5" fill="#FFFFFF"/>
+</svg>

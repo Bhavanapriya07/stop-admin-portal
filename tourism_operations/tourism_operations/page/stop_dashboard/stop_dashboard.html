@@ -1,0 +1,129 @@
+<!-- STOP Dashboard Wrapper -->
+<div class="stop-dashboard-wrapper" id="stop-dashboard-container">
+  
+  <!-- Jumbotron / Welcome Row -->
+  <div class="welcome-row">
+    <div>
+      <span class="eyebrow" id="dashboard-node-tag">STOP Node Node-Chakkittapara · Live</span>
+      <h1 id="welcome-heading">Welcome, <span id="welcome-role">Panchayat Administrator</span></h1>
+      <p class="loc">Tourism Operations Panel for <strong>Chakkittapara Grama Panchayat</strong> · Kozhikode District</p>
+    </div>
+    <div class="status-pill">
+      <span class="dot"></span> 
+      <span id="system-status-text">Node Connection Standby</span>
+    </div>
+  </div>
+
+  <!-- KPI Statistic Cards Section (Top) -->
+  <section aria-labelledby="kpi-heading">
+    <h2 id="kpi-heading" class="sr-only">Key Performance Indicators</h2>
+    <div class="kpi-grid" id="kpi-cards-container">
+      <!-- Renders dynamic KPI Cards asynchronously -->
+    </div>
+  </section>
+
+  <!-- GIS Spatial Map (Middle - HERO, Full Width) -->
+  <section id="map-section" aria-labelledby="map-heading" style="margin-bottom: var(--s5);">
+    <div class="card map-card" style="padding: 0; overflow: hidden; position: relative; border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
+      
+      <!-- Overlay Header -->
+      <div class="map-header-overlay" style="position: absolute; top: 16px; left: 16px; z-index: 10; background: rgba(255,255,255,0.95); padding: 12px 18px; border-radius: var(--radius-md); box-shadow: var(--shadow-md); max-width: 380px; border: 1px solid var(--border-color-soft);">
+        <h3 id="map-heading" style="margin: 0 0 4px; font-size: 15px; font-weight: 700; color: var(--primary);">GIS Operations Command Map</h3>
+        <p class="card-sub" style="margin: 0; font-size: 11px; line-height:1.4; color: var(--text-secondary);">Real-time monitoring of attractions, alert zones, hidden gems, and businesses across Chakkittapara Panchayat.</p>
+      </div>
+      
+      <!-- Overlay Layer Chips -->
+      <div class="layer-chips-overlay" style="position: absolute; top: 16px; right: 16px; z-index: 10; background: rgba(255,255,255,0.95); padding: 8px 12px; border-radius: var(--radius-md); box-shadow: var(--shadow-md); display: flex; gap: var(--s2); align-items: center; border: 1px solid var(--border-color-soft);">
+        <span style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-right: 4px;">Layers:</span>
+        <button class="chip on" id="map-layer-attractions" style="display: flex; align-items: center; gap: 6px; font-size: 11px; padding: 4px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: #fff; cursor: pointer; font-weight:600; color: var(--text-primary);">
+          <span class="sw" style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22C55E;"></span>Attractions
+        </button>
+        <button class="chip" id="map-layer-gems" style="display: flex; align-items: center; gap: 6px; font-size: 11px; padding: 4px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: #fff; cursor: pointer; font-weight:600; color: var(--text-muted);">
+          <span class="sw" style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3B82F6;"></span>Hidden Gems
+        </button>
+        <button class="chip" id="map-layer-businesses" style="display: flex; align-items: center; gap: 6px; font-size: 11px; padding: 4px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: #fff; cursor: pointer; font-weight:600; color: var(--text-muted);">
+          <span class="sw" style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #A855F7;"></span>Businesses
+        </button>
+        <button class="chip" id="map-layer-alerts" style="display: flex; align-items: center; gap: 6px; font-size: 11px; padding: 4px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: #fff; cursor: pointer; font-weight:600; color: var(--text-muted);">
+          <span class="sw" style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #EF4444;"></span>Alerts
+        </button>
+        <button class="chip" id="map-layer-maintenance" style="display: flex; align-items: center; gap: 6px; font-size: 11px; padding: 4px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: #fff; cursor: pointer; font-weight:600; color: var(--text-muted);">
+          <span class="sw" style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #F97316;"></span>Maintenance
+        </button>
+      </div>
+      
+      <!-- Map Container -->
+      <div id="map" style="height: 520px; width: 100%;"></div>
+      
+      <div class="map-legend-foot" style="padding: 12px 18px; background: var(--card-header-bg); border-top: 1px solid var(--border-color-soft); display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text-muted);">
+        <span>🗺 GIS Engine: Mapbox GL JS</span>
+        <span>Node: Node-Chakkittapara Panchayat GIS Coordinates (WGS84)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Analytics Charts Section -->
+  <section id="analytics" aria-labelledby="analytics-heading" style="margin-bottom: var(--s5);">
+    <div class="grid-4" style="margin-bottom: var(--s4);" id="charts-row-1">
+      <!-- Renders dynamic Chart Cards asynchronously -->
+    </div>
+    <div class="grid-4" id="charts-row-2">
+      <!-- Renders dynamic Chart Cards asynchronously -->
+    </div>
+  </section>
+
+  <!-- Bottom Grid Section (Alerts, Complaints, Businesses, Events, Maintenance, Feedback) -->
+  <div class="dashboard-bottom-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: var(--s4);">
+    
+    <!-- Active Emergency Alerts Card -->
+    <div class="card" id="alerts-card-container" style="border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); background: var(--card-bg);">
+      <!-- Renders dynamic alerts list asynchronously -->
+    </div>
+
+    <!-- Complaint Tracker Card -->
+    <div class="card" id="complaints-card-container" style="border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); background: var(--card-bg);">
+      <!-- Renders dynamic table asynchronously -->
+    </div>
+
+    <!-- Tourism Businesses Card -->
+    <div class="card" id="businesses-card-container" style="border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); background: var(--card-bg);">
+      <!-- Renders dynamic business count rows asynchronously -->
+    </div>
+
+    <!-- Events Timeline Card -->
+    <div class="card" id="events-card-container" style="border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); background: var(--card-bg);">
+      <!-- Renders dynamic timeline events asynchronously -->
+    </div>
+
+    <!-- Maintenance Scheduler Widget Card -->
+    <div class="card" id="maintenance-card-container" style="border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); background: var(--card-bg);">
+      <!-- Renders dynamic maintenance tracker asynchronously -->
+    </div>
+
+    <!-- Weather / Feedback Card -->
+    <div class="card" id="weather-card-container" style="border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); background: var(--card-bg);">
+      <!-- Renders dynamic weather/feedback widget asynchronously -->
+    </div>
+  </div>
+
+  <!-- Government Footer -->
+  <footer class="stop-dashboard-footer" style="margin-top: var(--s6); padding-top: var(--s4); border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--text-muted);">
+    <div style="line-height: 1.6;">
+      <p><strong>Smart Tourism Operations Platform (STOP)</strong></p>
+      <p>Developed for Chakkittapara Grama Panchayat · Kozhikode District</p>
+      <p>Local Self Government Department · Government of Kerala</p>
+    </div>
+    <div class="flinks" style="display: flex; gap: var(--s3);">
+      <span>Prototype Version 1.0</span>
+      <a href="#" id="policy-privacy">Data Privacy</a>
+      <a href="#" id="portal-panchayat">Panchayat Portal</a>
+    </div>
+  </footer>
+
+  <!-- Action Toast notification element -->
+  <div id="action-toast" class="action-toast">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+    <span id="toast-message">Notice Message</span>
+  </div>
+
+</div>

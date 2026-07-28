@@ -1,6 +1,47 @@
 {
- "charts": [],
- "content": "[]",
+ "charts": [
+  {
+   "chart_name": "Daily Visitor Trend",
+   "label": "Daily Visitor Trend"
+  },
+  {
+   "chart_name": "Monthly Visitor Trend",
+   "label": "Monthly Visitor Trend"
+  },
+  {
+   "chart_name": "Top Attractions by Visitors",
+   "label": "Top Attractions by Visitors"
+  },
+  {
+   "chart_name": "Capacity Utilization Chart",
+   "label": "Capacity Utilization Chart"
+  },
+  {
+   "chart_name": "Domestic vs International Visitors",
+   "label": "Domestic vs International Visitors"
+  },
+  {
+   "chart_name": "Complaint Status",
+   "label": "Complaint Status"
+  },
+  {
+   "chart_name": "Maintenance Status",
+   "label": "Maintenance Status"
+  },
+  {
+   "chart_name": "Maintenance Category Distribution",
+   "label": "Maintenance Category Distribution"
+  },
+  {
+   "chart_name": "Alert Type Distribution",
+   "label": "Alert Type Distribution"
+  },
+  {
+   "chart_name": "Severity Distribution",
+   "label": "Severity Distribution"
+  }
+ ],
+ "content": "[{\"type\": \"header\", \"data\": {\"text\": \"Key Performance Indicators\", \"level\": 4}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Visitors Today\", \"col\": 3}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Visitors This Week\", \"col\": 3}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Visitors This Month\", \"col\": 3}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Average Capacity Utilization\", \"col\": 3}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Revenue Today\", \"col\": 3}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Most Visited Attraction Today\", \"col\": 3}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Pending Complaints\", \"col\": 3}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Resolved Complaints\", \"col\": 3}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"High Priority Complaints\", \"col\": 3}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Pending Maintenance\", \"col\": 3}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Completed Maintenance\", \"col\": 3}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Critical Maintenance\", \"col\": 3}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Alerts\", \"col\": 3}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Critical Alerts\", \"col\": 3}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Expired Alerts\", \"col\": 3}}, {\"type\": \"header\", \"data\": {\"text\": \"Operations Analytics & Trends\", \"level\": 4}}, {\"type\": \"chart\", \"data\": {\"chart_name\": \"Daily Visitor Trend\", \"col\": 6}}, {\"type\": \"chart\", \"data\": {\"chart_name\": \"Monthly Visitor Trend\", \"col\": 6}}, {\"type\": \"chart\", \"data\": {\"chart_name\": \"Top Attractions by Visitors\", \"col\": 6}}, {\"type\": \"chart\", \"data\": {\"chart_name\": \"Capacity Utilization Chart\", \"col\": 6}}, {\"type\": \"chart\", \"data\": {\"chart_name\": \"Domestic vs International Visitors\", \"col\": 6}}, {\"type\": \"chart\", \"data\": {\"chart_name\": \"Complaint Status\", \"col\": 6}}, {\"type\": \"chart\", \"data\": {\"chart_name\": \"Maintenance Status\", \"col\": 6}}, {\"type\": \"chart\", \"data\": {\"chart_name\": \"Maintenance Category Distribution\", \"col\": 6}}, {\"type\": \"chart\", \"data\": {\"chart_name\": \"Alert Type Distribution\", \"col\": 6}}, {\"type\": \"chart\", \"data\": {\"chart_name\": \"Severity Distribution\", \"col\": 6}}, {\"type\": \"header\", \"data\": {\"text\": \"Quick Access Shortcuts\", \"level\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Attractions Hub\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Approved Hidden Gems\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Business Compliance\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Events Schedule\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Complaint Management\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Maintenance Management\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Emergency Alerts\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Visitor Statistics\", \"col\": 3}}]",
  "creation": "2026-07-20 00:00:00.000000",
  "docstatus": 0,
  "doctype": "Workspace",
@@ -120,10 +161,113 @@
  ],
  "module": "Tourism Operations",
  "name": "Smart Tourism Operations Platform",
- "number_cards": [],
+ "number_cards": [
+  {
+   "label": "Visitors Today",
+   "number_card_name": "Visitors Today"
+  },
+  {
+   "label": "Visitors This Week",
+   "number_card_name": "Visitors This Week"
+  },
+  {
+   "label": "Visitors This Month",
+   "number_card_name": "Visitors This Month"
+  },
+  {
+   "label": "Average Capacity Utilization",
+   "number_card_name": "Average Capacity Utilization"
+  },
+  {
+   "label": "Revenue Today",
+   "number_card_name": "Revenue Today"
+  },
+  {
+   "label": "Most Visited Attraction Today",
+   "number_card_name": "Most Visited Attraction Today"
+  },
+  {
+   "label": "Pending Complaints",
+   "number_card_name": "Pending Complaints"
+  },
+  {
+   "label": "Resolved Complaints",
+   "number_card_name": "Resolved Complaints"
+  },
+  {
+   "label": "High Priority Complaints",
+   "number_card_name": "High Priority Complaints"
+  },
+  {
+   "label": "Pending Maintenance",
+   "number_card_name": "Pending Maintenance"
+  },
+  {
+   "label": "Completed Maintenance",
+   "number_card_name": "Completed Maintenance"
+  },
+  {
+   "label": "Critical Maintenance",
+   "number_card_name": "Critical Maintenance"
+  },
+  {
+   "label": "Active Alerts",
+   "number_card_name": "Active Alerts"
+  },
+  {
+   "label": "Critical Alerts",
+   "number_card_name": "Critical Alerts"
+  },
+  {
+   "label": "Expired Alerts",
+   "number_card_name": "Expired Alerts"
+  }
+ ],
  "owner": "Administrator",
  "public": 1,
  "roles": [],
- "shortcuts": [],
+ "shortcuts": [
+  {
+   "label": "Attractions Hub",
+   "link_to": "Attraction",
+   "type": "DocType"
+  },
+  {
+   "label": "Approved Hidden Gems",
+   "link_to": "Attraction",
+   "type": "DocType",
+   "stats_filter": "{\"is_hidden_gem\": 1, \"approval_status\": \"Approved\"}"
+  },
+  {
+   "label": "Business Compliance",
+   "link_to": "Business",
+   "type": "DocType"
+  },
+  {
+   "label": "Events Schedule",
+   "link_to": "Event",
+   "type": "DocType"
+  },
+  {
+   "label": "Complaint Management",
+   "link_to": "Complaint",
+   "type": "DocType"
+  },
+  {
+   "label": "Maintenance Management",
+   "link_to": "Maintenance Request",
+   "type": "DocType"
+  },
+  {
+   "label": "Emergency Alerts",
+   "link_to": "Emergency Alert",
+   "type": "DocType"
+  },
+  {
+   "label": "Visitor Statistics",
+   "link_to": "Visitor Statistics",
+   "type": "DocType"
+  }
+ ],
  "title": "Smart Tourism Operations Platform"
 }

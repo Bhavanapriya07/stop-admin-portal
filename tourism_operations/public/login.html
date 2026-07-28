@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STOP — Login | Smart Tourism Operations Platform</title>
+  <link rel="stylesheet" href="/assets/tourism_operations/css/common.css">
+  <link rel="stylesheet" href="/assets/tourism_operations/css/login.css">
+</head>
+<body class="login-page-body">
+
+  <!-- Splash Screen Overlay -->
+  <div id="splash-overlay" class="splash-overlay">
+    <div class="splash-content">
+      <img src="/assets/tourism_operations/images/kerala_emblem.svg" class="splash-emblem" alt="Government of Kerala Emblem">
+      <div class="splash-title-kerala" id="splash-gov-text">Government of Kerala</div>
+      <div class="splash-title-stop">STOP</div>
+      <div class="splash-title-sub" id="splash-sub-text">Smart Tourism Operations Platform</div>
+      <div class="splash-panchayat" id="splash-panchayat-text">Chakkittapara Grama Panchayat</div>
+      <div class="splash-loader-bar">
+        <div class="splash-loader-progress"></div>
+      </div>
+      <div style="font-size: 11px; margin-top: 10px; opacity: 0.8; font-weight: 500;" id="splash-loading-text">Loading...</div>
+    </div>
+  </div>
+
+  <!-- Header Branding Strip -->
+  <div class="login-header-strip">
+    <div class="left">
+      <img src="/assets/tourism_operations/images/kerala_emblem.svg" class="emblem-mini" alt="Emblem Mini">
+      <span data-translate="lsgd_kerala">Government of Kerala · Local Self Government Department</span>
+    </div>
+    <div class="login-lang-select-strip">
+      <button class="login-lang-btn active" id="lang-en" onclick="setLanguage('en')">English</button>
+      <button class="login-lang-btn" id="lang-ml" onclick="setLanguage('ml')">മലയാളം</button>
+    </div>
+  </div>
+
+  <!-- Login Card Container -->
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-card-brand-header">
+        <div class="login-emblems-row">
+          <img src="/assets/tourism_operations/images/kerala_emblem.svg" class="login-emblem-kerala" alt="Kerala Government Emblem">
+          <img src="/assets/tourism_operations/images/stop_logo.svg" class="login-logo-stop" alt="STOP Logo">
+        </div>
+        <h1 data-translate="stop_title">Smart Tourism Operations Platform</h1>
+        <h2 data-translate="panchayat_title">Chakkittapara Grama Panchayat</h2>
+        <p data-translate="stop_desc">Command & Control Panel Node</p>
+      </div>
+
+      <div class="login-card-body">
+        <div id="login-error" class="login-error-msg" data-translate="login_error">Please select a role and fill in credentials correctly.</div>
+        
+        <form id="login-form" onsubmit="handleLoginSubmit(event)">
+          <!-- Role Selector -->
+          <div class="login-form-group">
+            <label class="login-form-label" for="role-select" data-translate="label_role">Select Role</label>
+            <div class="login-input-wrapper">
+              <span class="login-input-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </span>
+              <select id="role-select" class="login-select-field" required>
+                <option value="" disabled selected data-translate="option_choose_role">Choose your role</option>
+                <option value="Panchayat Administrator" data-translate="role_panchayat_admin">Panchayat Administrator</option>
+                <option value="Tourism Officer" data-translate="role_tourism_officer">Tourism Officer</option>
+                <option value="Data Entry Operator" data-translate="role_data_entry">Data Entry Operator</option>
+                <option value="Super Administrator" data-translate="role_super_admin">Super Administrator</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Username Input -->
+          <div class="login-form-group">
+            <label class="login-form-label" for="username" data-translate="label_username">Username</label>
+            <div class="login-input-wrapper">
+              <span class="login-input-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </span>
+              <input type="text" id="username" class="login-input-field" placeholder="Enter username" required autocomplete="username">
+            </div>
+          </div>
+
+          <!-- Password Input -->
+          <div class="login-form-group">
+            <label class="login-form-label" for="password" data-translate="label_password">Password</label>
+            <div class="login-input-wrapper">
+              <span class="login-input-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </span>
+              <input type="password" id="password" class="login-input-field" placeholder="••••••••" required autocomplete="current-password">
+            </div>
+          </div>
+
+          <!-- Form Options -->
+          <div class="login-form-options">
+            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text-secondary);">
+              <input type="checkbox" id="remember-me" style="cursor: pointer; accent-color: var(--primary);">
+              <span data-translate="label_remember">Remember Me</span>
+            </label>
+            <a href="#" class="login-forgot-link" onclick="handleForgotPassword(event)" data-translate="forgot_password">Forgot Password?</a>
+          </div>
+
+          <!-- Login Button -->
+          <button type="submit" class="login-submit-btn" data-translate="btn_login">Login to Dashboard</button>
+        </form>
+      </div>
+
+      <!-- Footer branding inside card -->
+      <div class="login-footer">
+        <p data-translate="footer_developed">Developed for Chakkittapara Grama Panchayat</p>
+        <p data-translate="footer_gov">Local Self Government Department, Government of Kerala</p>
+        <p style="margin-top: 6px; font-weight: 600; color: var(--text-primary);" data-translate="footer_ver">Prototype Version 1.0</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/tourism_operations/js/login.js"></script>
+</body>
+</html>
