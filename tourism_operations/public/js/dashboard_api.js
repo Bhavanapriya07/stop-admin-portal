@@ -212,5 +212,68 @@ window.STOPDashboardAPI = {
         }
       });
     });
+  },
+
+  // 10. Fetch Maintenance Requests list
+  getMaintenanceRequests: function(limit = 3) {
+    return new Promise((resolve, reject) => {
+      frappe.call({
+        method: 'frappe.client.get_list',
+        args: {
+          doctype: 'Maintenance Request',
+          fields: ['name', 'maintenance_title', 'category', 'priority', 'status'],
+          order_by: 'creation desc',
+          limit_page_length: limit
+        },
+        callback: function(r) {
+          resolve(r.message || []);
+        },
+        error: function(err) {
+          reject(err);
+        }
+      });
+    });
+  },
+
+  // 11. Fetch Alerts coordinates
+  getAlertsCoordinates: function() {
+    return new Promise((resolve, reject) => {
+      frappe.call({
+        method: 'frappe.client.get_list',
+        args: {
+          doctype: 'Emergency Alert',
+          fields: ['name', 'alert_title', 'latitude', 'longitude', 'severity', 'status'],
+          filters: { status: 'Published' },
+          limit_page_length: 50
+        },
+        callback: function(r) {
+          resolve(r.message || []);
+        },
+        error: function(err) {
+          reject(err);
+        }
+      });
+    });
+  },
+
+  // 12. Fetch Maintenance coordinates
+  getMaintenanceCoordinates: function() {
+    return new Promise((resolve, reject) => {
+      frappe.call({
+        method: 'frappe.client.get_list',
+        args: {
+          doctype: 'Maintenance Request',
+          fields: ['name', 'maintenance_title', 'latitude', 'longitude', 'priority', 'status'],
+          filters: { status: ['!=', 'Completed'] },
+          limit_page_length: 50
+        },
+        callback: function(r) {
+          resolve(r.message || []);
+        },
+        error: function(err) {
+          reject(err);
+        }
+      });
+    });
   }
 };

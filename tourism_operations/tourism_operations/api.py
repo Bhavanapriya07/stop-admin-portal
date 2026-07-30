@@ -288,6 +288,7 @@ def get_dashboard_kpis():
 	
 	# 5. Active Work Tasks (pending maintenance)
 	pending_maintenance = frappe.db.count("Maintenance Request", {"status": ["not in", ["Completed", "Cancelled"]]})
+	progress_maintenance = frappe.db.count("Maintenance Request", {"status": "In Progress"})
 	
 	# 6. Active Emergency Alerts
 	alerts = get_active_alerts()
@@ -308,6 +309,7 @@ def get_dashboard_kpis():
 		"registered_businesses": registered_businesses,
 		"pending_complaints": pending_complaints,
 		"pending_maintenance": pending_maintenance,
+		"progress_maintenance": progress_maintenance,
 		"active_alerts": active_alerts,
 		"completed_maintenance": completed_maintenance,
 		"critical_maintenance": critical_maintenance
@@ -335,9 +337,7 @@ def get_dashboard_chart_data(chart_name):
 			val = res[0].total if res and res[0].total else 0
 			values.append(val)
 		
-		# Fallback to mock data if empty
-		if sum(values) == 0:
-			values = [120, 150, 180, 140, 160, 210, 240, 220, 190, 230, 260, 280, 290, 310]
+# Fallback to mock data removed
 			
 		return {
 			"result": {
@@ -367,9 +367,7 @@ def get_dashboard_chart_data(chart_name):
 			val = res[0].total if res and res[0].total else 0
 			values.append(val)
 			
-		# Fallback to mock data if empty
-		if sum(values) == 0:
-			values = [3200, 4100, 4800, 5200, 6100, 7200]
+# Fallback to mock data removed
 			
 		return {
 			"result": {
@@ -399,9 +397,7 @@ def get_dashboard_chart_data(chart_name):
 			val = float(res[0].total) if res and res[0].total else 0.0
 			values.append(val)
 			
-		# Fallback to mock data if empty
-		if sum(values) == 0.0:
-			values = [1.2, 1.8, 2.5, 3.1, 4.2, 5.8]
+# Fallback to mock data removed
 			
 		return {
 			"result": {
@@ -410,28 +406,32 @@ def get_dashboard_chart_data(chart_name):
 			}
 		}
 		
-	# 4. Capacity Utilization Chart
-	elif "Capacity Utilization" in chart_name:
-		low = frappe.db.count("Visitor Statistics", {"crowd_level": "Low"})
-		med = frappe.db.count("Visitor Statistics", {"crowd_level": "Medium"})
-		high = frappe.db.count("Visitor Statistics", {"crowd_level": "High"})
-		crit = frappe.db.count("Visitor Statistics", {"crowd_level": "Critical"})
+	# 4. Visitor Distribution by Attraction Chart
+	elif "Visitor Distribution" in chart_name or "Capacity Utilization" in chart_name:
+		res = frappe.db.sql("""
+			SELECT a.attraction_name as attraction, SUM(vs.visitor_count) as total_visitors
+			FROM `tabVisitor Statistics` vs
+			JOIN `tabAttraction` a ON vs.attraction = a.name
+			GROUP BY vs.attraction
+			ORDER BY total_visitors DESC
+			LIMIT 5
+		""", as_dict=True)
 		
-		if low == 0 and med == 0 and high == 0 and crit == 0:
-			low, med, high, crit = 12, 8, 4, 1
-			
+		labels = [r.attraction for r in res] if res else []
+		values = [int(r.total_visitors) for r in res] if res else []
+		
 		return {
 			"result": {
-				"labels": ["Low", "Medium", "High", "Critical"],
-				"datasets": [{"name": "Capacity Status", "values": [low, med, high, crit]}]
+				"labels": labels,
+				"datasets": [{"name": "Visitors", "values": values}]
 			}
 		}
 		
 	# 5. Domestic vs International Visitors
 	elif "Domestic vs International" in chart_name:
 		res = frappe.db.get_all("Visitor Statistics", fields=["sum(domestic_visitors) as dom", "sum(international_visitors) as intl"])
-		dom = res[0].dom if res and res[0].dom else 850
-		intl = res[0].intl if res and res[0].intl else 150
+		dom = res[0].dom if res and res[0].dom else 0
+		intl = res[0].intl if res and res[0].intl else 0
 		
 		return {
 			"result": {
@@ -446,8 +446,7 @@ def get_dashboard_chart_data(chart_name):
 		prog_c = frappe.db.count("Complaint", {"status": "In Progress"})
 		res_c = frappe.db.count("Complaint", {"status": "Resolved"})
 		
-		if new_c == 0 and prog_c == 0 and res_c == 0:
-			new_c, prog_c, res_c = 5, 3, 12
+# Fallback to mock data removed
 			
 		return {
 			"result": {
@@ -463,8 +462,7 @@ def get_dashboard_chart_data(chart_name):
 		prog = frappe.db.count("Maintenance Request", {"status": "In Progress"})
 		comp = frappe.db.count("Maintenance Request", {"status": "Completed"})
 		
-		if rep == 0 and ass == 0 and prog == 0 and comp == 0:
-			rep, ass, prog, comp = 2, 4, 3, 15
+# Fallback to mock data removed
 			
 		return {
 			"result": {
@@ -480,8 +478,7 @@ def get_dashboard_chart_data(chart_name):
 		warn = frappe.db.count("Emergency Alert", {"severity": "Warning"})
 		emerg = frappe.db.count("Emergency Alert", {"severity": "Emergency"})
 		
-		if info == 0 and adv == 0 and warn == 0 and emerg == 0:
-			info, adv, warn, emerg = 4, 2, 1, 0
+# Fallback to mock data removed
 			
 		return {
 			"result": {
@@ -616,5 +613,13 @@ def post_hidden_gem(name, category, description, latitude=None, longitude=None, 
 		"message": _("Hidden Gem successfully submitted for review"),
 		"attraction_id": doc.name
 	}
+
+
+
+
+
+
+
+
 
 

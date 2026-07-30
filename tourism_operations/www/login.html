@@ -1,0 +1,542 @@
+{% extends "templates/web.html" %}
+
+{% block head_include %}
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* STOP Reset and Custom Layout */
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
+    overflow-x: hidden;
+  }
+  
+  /* Hide standard Frappe Navbar/Footer */
+  .navbar, .web-footer, .footer {
+    display: none !important;
+  }
+  
+  .stop-login-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100vw;
+    flex-direction: row;
+    position: relative;
+    box-sizing: border-box;
+  }
+  
+  /* Top Government Strip */
+  .stop-gov-strip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 12px 24px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+  }
+  
+  .stop-gov-strip::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background-color: #2563eb;
+    border-radius: 50%;
+    margin-right: 8px;
+  }
+  
+  /* Left Panel (Branding) */
+  .stop-brand-panel {
+    flex: 1.1;
+    background: linear-gradient(135deg, #1e3fae 0%, #2563eb 50%, #1a56db 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 80px;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* Subtle Background Landscape Graphic */
+  .stop-brand-panel::after {
+    content: "";
+    position: absolute;
+    bottom: -50px;
+    left: 0;
+    width: 100%;
+    height: 250px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='0.05' d='M0,192L80,186.7C160,181,320,171,480,186.7C640,203,800,245,960,245.3C1120,245,1280,203,1360,181.3L1440,160L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+    background-size: cover;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  .stop-brand-content {
+    position: relative;
+    z-index: 2;
+    max-width: 520px;
+  }
+  
+  .stop-brand-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 24px;
+    backdrop-filter: blur(4px);
+  }
+  
+  .stop-brand-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0 0 10px 0;
+    letter-spacing: -0.02em;
+  }
+  
+  .stop-brand-subtitle {
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0 0 40px 0;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.4;
+  }
+  
+  .stop-brand-divider {
+    width: 60px;
+    height: 4px;
+    background-color: #0ea5e9;
+    border-radius: 2px;
+    margin-bottom: 40px;
+  }
+  
+  .stop-governance-details {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8);
+  }
+  
+  .stop-gov-meta-item {
+    display: flex;
+    align-items: center;
+    margin-top: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  
+  .stop-gov-meta-item svg {
+    margin-right: 8px;
+    opacity: 0.8;
+  }
+  
+  /* Right Panel (Login Card Container) */
+  .stop-login-panel {
+    flex: 0.9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+    background-color: #f8fafc;
+    box-sizing: border-box;
+  }
+  
+  .stop-login-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    padding: 40px;
+    width: 100%;
+    max-width: 440px;
+    box-sizing: border-box;
+  }
+  
+  .stop-card-header {
+    margin-bottom: 32px;
+  }
+  
+  .stop-card-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 8px 0;
+  }
+  
+  .stop-card-subtitle {
+    font-size: 13.5px;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.5;
+  }
+  
+  /* Form Inputs and Labels */
+  .form-group {
+    margin-bottom: 20px;
+    position: relative;
+  }
+  
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  .form-control {
+    width: 100%;
+    height: 48px;
+    padding: 10px 16px;
+    font-size: 14.5px;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    color: #1e293b;
+    transition: all 0.2s ease-in-out;
+    box-sizing: border-box;
+  }
+  
+  .form-control:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  }
+  
+  /* Password field customization */
+  .password-field {
+    position: relative;
+  }
+  
+  .toggle-password {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    color: #2563eb;
+    user-select: none;
+  }
+  
+  /* Form Helper Row */
+  .form-helper-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    font-size: 13px;
+  }
+  
+  .remember-me-label {
+    display: flex;
+    align-items: center;
+    color: #64748b;
+    cursor: pointer;
+    user-select: none;
+  }
+  
+  .remember-me-checkbox {
+    margin-right: 8px;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+  }
+  
+  .forgot-link {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  
+  .forgot-link:hover {
+    text-decoration: underline;
+  }
+  
+  /* Buttons */
+  .btn-login, .btn-forgot {
+    width: 100%;
+    height: 48px;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .btn-login:hover, .btn-forgot:hover {
+    background-color: #1e40af;
+  }
+  
+  .btn-login:focus, .btn-forgot:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35);
+  }
+  
+  .btn-login:disabled, .btn-forgot:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+  }
+  
+  /* Error Message Layout styling */
+  .stop-error-container {
+    background-color: #fef2f2;
+    border: 1px solid #fca5a5;
+    border-radius: 8px;
+    color: #991b1b;
+    padding: 12px 16px;
+    font-size: 13px;
+    margin-bottom: 24px;
+    display: none;
+  }
+  
+  /* Show sections based on hashes */
+  section {
+    display: none;
+  }
+  
+  section.active {
+    display: block;
+  }
+  
+  /* Footer */
+  .stop-login-footer {
+    position: absolute;
+    bottom: 24px;
+    right: 60px;
+    font-size: 11px;
+    color: #94a3b8;
+    text-align: right;
+  }
+  
+  /* Responsive Breakpoints */
+  @media (max-width: 1024px) {
+    .stop-brand-panel {
+      padding: 60px 40px;
+    }
+    .stop-login-panel {
+      padding: 40px;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .stop-login-container {
+      flex-direction: column;
+    }
+    .stop-brand-panel {
+      flex: none;
+      padding: 80px 40px 40px 40px;
+      text-align: center;
+    }
+    .stop-brand-content {
+      margin: 0 auto;
+    }
+    .stop-brand-divider {
+      margin: 24px auto;
+    }
+    .stop-login-panel {
+      flex: 1;
+      padding: 40px 20px;
+      align-items: flex-start;
+    }
+    .stop-login-card {
+      margin: 0 auto;
+    }
+    .stop-login-footer {
+      position: static;
+      margin-top: 40px;
+      text-align: center;
+      width: 100%;
+      padding: 0 20px;
+      box-sizing: border-box;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block page_content %}
+<div class="stop-login-container">
+  <!-- Top Government Strip -->
+  <div class="stop-gov-strip">
+    Government of Kerala · Local Self Government Department
+  </div>
+
+  <!-- Left Side: Branding Panel -->
+  <div class="stop-brand-panel">
+    <div class="stop-brand-content">
+      <div class="stop-brand-badge">Official Portal</div>
+      <h1 class="stop-brand-title">STOP</h1>
+      <p class="stop-brand-subtitle">Smart Tourism Operations Platform</p>
+      
+      <div class="stop-brand-divider"></div>
+      
+      <div class="stop-governance-details">
+        Integrated tourism governance, monitoring and operations. Designed for secure administrative access.
+      </div>
+      
+      <div class="stop-gov-meta-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Chakkittapara Grama Panchayat · Kozhikode District
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Side: Login Panel -->
+  <div class="stop-login-panel">
+    <div class="stop-login-card">
+      
+      <!-- Inline Error Container -->
+      <div class="stop-error-container" id="login-error-box"></div>
+
+      <!-- SECTION 1: LOGIN FORM -->
+      <section id="login-section" class="active">
+        <div class="stop-card-header">
+          <h2 class="stop-card-title">Welcome Back</h2>
+          <p class="stop-card-subtitle">Sign in to access the STOP Administration Portal</p>
+        </div>
+
+        <form class="form-signin form-login" role="form">
+          <div class="form-group">
+            <label class="form-label" for="login_email">Email / Username</label>
+            <input type="text" id="login_email" class="form-control" placeholder="admin@example.com" required autofocus autocomplete="username">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login_password">Password</label>
+            <div class="password-field">
+              <input type="password" id="login_password" class="form-control" placeholder="••••••••" autocomplete="current-password" required>
+              <span toggle="#login_password" class="toggle-password">Show</span>
+            </div>
+          </div>
+
+          <div class="form-helper-row">
+            <label class="remember-me-label">
+              <input type="checkbox" class="remember-me-checkbox">
+              Remember me
+            </label>
+            <a href="#forgot" class="forgot-link">Forgot Password?</a>
+          </div>
+
+          <button class="btn-login" type="submit">Sign In</button>
+        </form>
+      </section>
+
+      <!-- SECTION 2: FORGOT PASSWORD FORM -->
+      <section id="forgot-section">
+        <div class="stop-card-header">
+          <h2 class="stop-card-title">Reset Password</h2>
+          <p class="stop-card-subtitle">Enter your email address and we'll send you recovery instructions.</p>
+        </div>
+
+        <form class="form-signin form-forgot" role="form">
+          <div class="form-group">
+            <label class="form-label" for="forgot_email">Email Address</label>
+            <input type="email" id="forgot_email" class="form-control" placeholder="admin@example.com" required autocomplete="username">
+          </div>
+
+          <button class="btn-forgot" type="submit" style="margin-bottom: 20px;">Send Reset Link</button>
+          
+          <div style="text-align: center; font-size: 13px;">
+            <a href="#login" class="forgot-link">Back to Login</a>
+          </div>
+        </form>
+      </section>
+      
+    </div>
+    
+    <!-- Footer -->
+    <div class="stop-login-footer">
+      © 2026 Chakkittapara Grama Panchayat<br>
+      Smart Tourism Operations Platform · Local Self Government Dept
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+  // Include standard Frappe login handlers
+  {% include "templates/includes/login/login.js" %}
+
+  // Override standard handlers to route user to stop-dashboard upon login
+  frappe.ready(function() {
+    const original_handler = login.login_handlers[200];
+    login.login_handlers[200] = function(data) {
+      if (data.message === 'Logged In') {
+        login.set_status("Success", 'green');
+        window.location.href = frappe.utils.sanitise_redirect(frappe.utils.get_url_arg("redirect-to")) || "/app/stop-dashboard";
+      } else {
+        original_handler(data);
+      }
+    };
+    
+    // Custom set_status to show errors in our clean container instead of standard Frappe dialogs
+    login.set_status = function(message, color) {
+      const errorBox = $('#login-error-box');
+      const submitBtn = $('section:visible button[type="submit"]');
+      
+      if (color === 'red') {
+        errorBox.html(message).show();
+        submitBtn.text("Sign In").prop('disabled', false);
+      } else if (color === 'blue') {
+        errorBox.hide();
+        submitBtn.text(message).prop('disabled', true);
+      } else if (color === 'green') {
+        errorBox.hide();
+        submitBtn.text(message).prop('disabled', true);
+      }
+    };
+    
+    // Custom hash change routing for clean animations/views
+    $(window).on('hashchange', function() {
+      const hash = window.location.hash || '#login';
+      $('section').removeClass('active');
+      $('#login-error-box').hide();
+      
+      if (hash === '#forgot') {
+        $('#forgot-section').addClass('active');
+      } else {
+        $('#login-section').addClass('active');
+        window.location.hash = '#login';
+      }
+    });
+    
+    $(window).trigger('hashchange');
+  });
+</script>
+{% endblock %}

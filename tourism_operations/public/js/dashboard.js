@@ -1,3 +1,44 @@
+// STOP Panchayat Coordinate Configuration
+const STOP_CONFIG = {
+  latitude: 11.5861,
+  longitude: 75.9264
+};
+
+// Weather Code description helper (WMO weather codes)
+function getWeatherDescription(code) {
+  const codes = {
+    0: "Clear sky",
+    1: "Mainly clear",
+    2: "Partly cloudy",
+    3: "Overcast",
+    45: "Fog",
+    48: "Depositing rime fog",
+    51: "Light drizzle",
+    53: "Moderate drizzle",
+    55: "Dense drizzle",
+    56: "Light freezing drizzle",
+    57: "Dense freezing drizzle",
+    61: "Slight rain",
+    63: "Moderate rain",
+    65: "Heavy rain",
+    66: "Light freezing rain",
+    67: "Heavy freezing rain",
+    71: "Slight snow fall",
+    73: "Moderate snow fall",
+    75: "Heavy snow fall",
+    77: "Snow grains",
+    80: "Slight rain showers",
+    81: "Moderate rain showers",
+    82: "Violent rain showers",
+    85: "Slight snow showers",
+    86: "Heavy snow showers",
+    95: "Thunderstorm",
+    96: "Thunderstorm with slight hail",
+    99: "Thunderstorm with heavy hail"
+  };
+  return codes[code] || "Unknown weather";
+}
+
 // Mapbox Access Token Configuration Variable
 const MAPBOX_ACCESS_TOKEN = 'pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4NXVycTAwY2kyb3BmdnFpbG15d3kifQ._QBcIDJ21q59tD4K4aU6gw';
 
@@ -18,18 +59,39 @@ class MapManager {
     };
   }
 
-  // Initialize the Mapbox GL JS map
+  // Initialize the Mapbox GL JS map with Carto/Positron style to bypass Mapbox billing/deactivation issues
   init() {
     if (!document.getElementById(this.containerId)) {
       console.warn("Map container element not found:", this.containerId);
       return;
     }
     
-    mapboxgl.accessToken = MAPBOX_ACCESS_TOKEN;
+    mapboxgl.accessToken = 'pk.placeholder';
     
     this.map = new mapboxgl.Map({
       container: this.containerId,
-      style: 'mapbox://styles/mapbox/light-v11', // Approved light theme style
+      style: {
+        version: 8,
+        sources: {
+          'carto-positron': {
+            type: 'raster',
+            tiles: [
+              'https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png'
+            ],
+            tileSize: 256,
+            attribution: '© OpenStreetMap contributors, © CARTO'
+          }
+        },
+        layers: [
+          {
+            id: 'carto-layer',
+            type: 'raster',
+            source: 'carto-positron',
+            minzoom: 0,
+            maxzoom: 19
+          }
+        ]
+      },
       center: this.center,
       zoom: this.zoom,
       scrollZoom: false
@@ -46,10 +108,17 @@ class MapManager {
 
     this.map.on('load', () => {
       if (window.STOP_DEBUG_LOGS) window.STOP_DEBUG_LOGS.push({ time: new Date().toISOString(), msg: "Mapbox map fully loaded." });
+      this.map.resize();
       this.refreshMap();
     });
 
     this.bindLayerToggles();
+  }
+
+  resize() {
+    if (this.map) {
+      this.map.resize();
+    }
   }
 
   // Bind toggle chips to layers
@@ -57,7 +126,6 @@ class MapManager {
     const self = this;
     const layerKeys = ['attractions', 'gems', 'businesses', 'alerts', 'maintenance'];
     layerKeys.forEach(layer => {
-      // Unbind previous elements to prevent memory leak
       $(`#map-layer-${layer}`).off('click').on('click', function() {
         const btn = $(this);
         const isActive = btn.hasClass('on');
@@ -77,72 +145,123 @@ class MapManager {
   async refreshMap() {
     this.clearMarkers();
     
-    // Primary functional layer: Attractions
     if (this.activeLayers.attractions) {
       await this.loadAttractions();
     }
-    
-    // Remaining layers are standby placeholders
     if (this.activeLayers.gems) {
-      if (window.STOP_DEBUG_LOGS) window.STOP_DEBUG_LOGS.push({ time: new Date().toISOString(), msg: "Gems layer toggle active (placeholder)" });
+      await this.loadHiddenGems();
     }
     if (this.activeLayers.businesses) {
-      if (window.STOP_DEBUG_LOGS) window.STOP_DEBUG_LOGS.push({ time: new Date().toISOString(), msg: "Businesses layer toggle active (placeholder)" });
+      await this.loadBusinesses();
     }
     if (this.activeLayers.alerts) {
-      if (window.STOP_DEBUG_LOGS) window.STOP_DEBUG_LOGS.push({ time: new Date().toISOString(), msg: "Alerts layer toggle active (placeholder)" });
+      await this.loadAlerts();
     }
     if (this.activeLayers.maintenance) {
-      if (window.STOP_DEBUG_LOGS) window.STOP_DEBUG_LOGS.push({ time: new Date().toISOString(), msg: "Maintenance layer toggle active (placeholder)" });
+      await this.loadMaintenance();
     }
   }
 
-  // Clear all markers from map
   clearMarkers() {
     this.markers.forEach(marker => marker.remove());
     this.markers = [];
   }
 
-  // Load attraction data dynamically from Attraction DocType
   async loadAttractions() {
     try {
-      if (window.STOP_DEBUG_LOGS) window.STOP_DEBUG_LOGS.push({ time: new Date().toISOString(), msg: "MapManager: loading attractions via Frappe API" });
-      
       const records = await frappe.db.get_list('Attraction', {
-        fields: ['name', 'attraction_name', 'latitude', 'longitude', 'status', 'category', 'opening_hours', 'entry_fee']
+        filters: { is_hidden_gem: 0 },
+        fields: ['name', 'attraction_name', 'latitude', 'longitude', 'status', 'category']
       });
-      
-      this.addMarkers(records);
+      this.addMarkers(records, 'attraction');
     } catch (err) {
       console.error("MapManager: failed to fetch attractions:", err);
-      if (window.STOP_DEBUG_LOGS) window.STOP_DEBUG_LOGS.push({ time: new Date().toISOString(), msg: "MapManager loadAttractions FAILED: " + err.message });
     }
   }
 
-  // Add markers to the map
-  addMarkers(attractions) {
+  async loadHiddenGems() {
+    try {
+      const records = await frappe.db.get_list('Attraction', {
+        filters: { is_hidden_gem: 1 },
+        fields: ['name', 'attraction_name', 'latitude', 'longitude', 'status', 'category']
+      });
+      this.addMarkers(records, 'gem');
+    } catch (err) {
+      console.error("MapManager: failed to fetch hidden gems:", err);
+    }
+  }
+
+  async loadBusinesses() {
+    try {
+      const records = await STOPDashboardAPI.getBusinessCoordinates();
+      this.addMarkers(records, 'business');
+    } catch (err) {
+      console.error("MapManager: failed to fetch businesses:", err);
+    }
+  }
+
+  async loadAlerts() {
+    try {
+      const records = await STOPDashboardAPI.getAlertsCoordinates();
+      this.addMarkers(records, 'alert');
+    } catch (err) {
+      console.error("MapManager: failed to fetch alerts:", err);
+    }
+  }
+
+  async loadMaintenance() {
+    try {
+      const records = await STOPDashboardAPI.getMaintenanceCoordinates();
+      this.addMarkers(records, 'maintenance');
+    } catch (err) {
+      console.error("MapManager: failed to fetch maintenance:", err);
+    }
+  }
+
+  addMarkers(records, type) {
     if (!this.map) return;
     
-    attractions.forEach(a => {
+    records.forEach(a => {
       if (!a.latitude || !a.longitude) return;
 
       const lat = parseFloat(a.latitude);
       const lng = parseFloat(a.longitude);
       if (isNaN(lat) || isNaN(lng)) return;
 
-      // Select pin color based on operational status
-      let color = '#22C55E'; // Green -> Open
-      if (a.status === 'Closed') {
-        color = '#EF4444'; // Red
-      } else if (a.status === 'Maintenance') {
-        color = '#F97316'; // Orange
-      } else if (a.status === 'Seasonal Closure') {
-        color = '#EAB308'; // Yellow
+      let color = '#22C55E';
+      let title = '';
+      let desc = '';
+      
+      if (type === 'attraction') {
+        title = a.attraction_name;
+        desc = `Category: ${a.category || 'N/A'}<br>Status: ${a.status || 'N/A'}`;
+        if (a.status === 'Closed') {
+          color = '#EF4444';
+        } else if (a.status === 'Maintenance') {
+          color = '#F97316';
+        } else if (a.status === 'Seasonal Closure') {
+          color = '#EAB308';
+        }
+      } else if (type === 'gem') {
+        title = `✨ ${a.attraction_name}`;
+        desc = `Hidden Gem<br>Category: ${a.category || 'N/A'}<br>Status: ${a.status || 'N/A'}`;
+        color = '#A855F7';
+      } else if (type === 'business') {
+        title = a.business_name;
+        desc = `Business: ${a.business_type || 'N/A'}<br>Status: ${a.registration_status || 'N/A'}`;
+        color = '#0EA5E9';
+      } else if (type === 'alert') {
+        title = `⚠️ ${a.alert_title}`;
+        desc = `Emergency Alert (${a.severity})<br>Status: ${a.status || 'N/A'}`;
+        color = '#DC2626';
+      } else if (type === 'maintenance') {
+        title = `🛠️ ${a.maintenance_title}`;
+        desc = `Maintenance Request (${a.priority})<br>Status: ${a.status || 'N/A'}`;
+        color = '#F59E0B';
       }
 
-      // Create custom marker DOM element
       const el = document.createElement('div');
-      el.className = 'stop-mapbox-marker';
+      el.className = `stop-mapbox-marker marker-${type}`;
       el.style.width = '18px';
       el.style.height = '18px';
       el.style.borderRadius = '50%';
@@ -151,28 +270,15 @@ class MapManager {
       el.style.boxShadow = '0 2px 5px rgba(0,0,0,0.3)';
       el.style.cursor = 'pointer';
 
-      const entryFee = a.entry_fee ? `₹${a.entry_fee}` : 'Free';
-      const opHours = a.opening_hours || 'N/A';
-      
-      // Popup template matching standard details
-      const popupHtml = `
-        <div class="stop-map-popup" style="padding: 10px; font-family: var(--font-body); width: 220px;">
-          <h4 style="margin: 0 0 4px; font-size: 13.5px; font-weight: 700; color: var(--text-primary);">${a.attraction_name}</h4>
-          <p style="margin: 0 0 6px; font-size: 11px; color: var(--text-muted);">${a.category}</p>
-          <div style="font-size: 11.5px; margin-bottom: 8px;">
-            <div style="margin-bottom: 2px;"><strong>Status:</strong> <span style="color: ${color}; font-weight: 700;">${a.status}</span></div>
-            <div style="margin-bottom: 2px;"><strong>Hours:</strong> ${opHours}</div>
-            <div><strong>Entry Fee:</strong> ${entryFee}</div>
-          </div>
-          <button class="btn btn-xs btn-primary" onclick="frappe.set_route('Form', 'Attraction', '${a.name}')" style="width: 100%; font-size: 11px; padding: 4px; border-radius: 4px; background: var(--primary); color: #fff; border: none; cursor: pointer; font-weight: 600;">View Details</button>
+      const popup = new mapboxgl.Popup({ offset: 25 }).setHTML(`
+        <div style="font-family: var(--font-family); padding: 5px;">
+          <h4 style="margin: 0 0 5px 0; font-size: 13px; font-weight: 700; color: var(--navy);">${title}</h4>
+          <p style="margin: 0; font-size: 11px; color: var(--text-secondary); line-height: 1.4;">${desc}</p>
         </div>
-      `;
-
-      const popup = new mapboxgl.Popup({ offset: 12 })
-        .setHTML(popupHtml);
+      `);
 
       const marker = new mapboxgl.Marker(el)
-        .setLngLat([lng, lat]) // Mapbox format: [lng, lat]
+        .setLngLat([lng, lat])
         .setPopup(popup)
         .addTo(this.map);
 
@@ -363,32 +469,46 @@ window.STOPDashboard = {
   },
 
   bindActionTriggers: function() {
-    // Quick Actions Click Notifications
-    $('#action-buttons-container').html(`
-      <button class="action-btn" onclick="STOPDashboard.triggerAction('attraction_doc')"><span class="a-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span><span>Add Tourist Attraction</span></button>
-      <button class="action-btn" onclick="STOPDashboard.triggerAction('business_doc')"><span class="a-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M4 21V9l8-6 8 6v12M9 21v-6h6v6"/></svg></span><span>Register Business</span></button>
-      <button class="action-btn" onclick="STOPDashboard.triggerAction('event_doc')"><span class="a-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></span><span>Approve Event</span></button>
-      <button class="action-btn" onclick="STOPDashboard.triggerAction('alert_doc')"><span class="a-icon" style="color:var(--danger); background:var(--danger-bg)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01"/></svg></span><span>Issue Emergency Alert</span></button>
-      <button class="action-btn" onclick="STOPDashboard.triggerAction('maint_doc')"><span class="a-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 11-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 015.4-5.4z"/></svg></span><span>Schedule Maintenance</span></button>
-      <button class="action-btn" onclick="STOPDashboard.triggerAction('report_view')"><span class="a-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 15l4-6 4 3 5-8"/></svg></span><span>View Reports</span></button>
-    `);
-
-    // Nav Links / Policy Dialogs
-    $('#policy-accessibility').on('click', (e) => {
+    // Left Sidebar Navigation Links
+    $('.stop-sidebar .stop-nav-item').off('click').on('click', function(e) {
       e.preventDefault();
-      this.showToast("Accessibility policy is guided by state LSGD rules.");
+      const btn = $(this);
+      const route = btn.data('route');
+      
+      // Update UI active state
+      $('.stop-sidebar .stop-nav-item').removeClass('active');
+      btn.addClass('active');
+      
+      if (route === 'stop-dashboard') {
+        frappe.set_route('stop-dashboard');
+      } else if (route === 'List/Attraction/HiddenGems') {
+        frappe.set_route('List', 'Attraction', { 'is_hidden_gem': 1 });
+      } else if (route.startsWith('List/')) {
+        const doctype = route.substring(5);
+        frappe.set_route('List', doctype);
+      }
     });
-    $('#policy-privacy').on('click', (e) => {
+
+    // Bind new modern header actions
+    $('#btn-add-tourist-place').off('click').on('click', () => {
+      frappe.new_doc('Attraction');
+    });
+    $('#btn-generate-report').off('click').on('click', () => {
+      frappe.set_route('List', 'Visitor Statistics');
+    });
+    $('#btn-refresh-dashboard').off('click').on('click', () => {
+      this.showToast("Refreshing command center data...");
+      this.loadPipeline();
+    });
+
+    // Nav Links / Policy Dialogs (scoped in new footer)
+    $('#policy-privacy').off('click').on('click', (e) => {
       e.preventDefault();
       this.showToast("Data privacy complies with Kerala IT Mission rules.");
     });
-    $('#portal-panchayat').on('click', (e) => {
+    $('#portal-panchayat').off('click').on('click', (e) => {
       e.preventDefault();
       this.showToast("Panchayat public portal gateway standalone node.");
-    });
-    $('#view-all-reports-btn').on('click', (e) => {
-      e.preventDefault();
-      this.showToast("Reports can be viewed natively in Frappe Report Builder.");
     });
   },
 
@@ -396,38 +516,34 @@ window.STOPDashboard = {
   // PHASE 2: Connect KPI Cards Asynchronously
   // ============================================================
   loadKPICards: function() {
+    if (window.STOPDashboard) {
+      window.STOPDashboard.kpiCache = null;
+    }
     const kpis = [
-      { id: 'visitors', label: 'Visitors Today', iconClass: 'i-blue', iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M10 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>', cardName: 'Visitors Today' },
-      { id: 'attractions', label: 'Open Attractions', iconClass: 'i-cyan', iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20l-6-3V4l6 3 6-3 6 3v13l-6-3-6 3z"/></svg>', cardName: 'open_attractions' },
-      { id: 'businesses', label: 'Registered Businesses', iconClass: 'i-indigo', iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M4 21V9l8-6 8 6v12M9 21v-6h6v6"/></svg>', cardName: 'registered_businesses' },
-      { id: 'complaints', label: 'Pending Complaints', iconClass: 'i-amber', iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>', cardName: 'pending_complaints' },
-      { id: 'maintenance', label: 'Active Work Tasks', iconClass: 'i-blue', iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 11-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 015.4-5.4z"/></svg>', cardName: 'pending_maintenance' },
-      { id: 'alerts', label: 'Emergency Alerts', iconClass: 'i-red', iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01"/></svg>', cardName: 'active_alerts' }
+      { id: 'total_attractions', label: 'Total Tourist Places', subtext: 'Registered attractions', fetchSource: () => frappe.db.count('Attraction') },
+      { id: 'visitors', label: 'Visitors Today', subtext: 'Recorded today', fetchSource: () => STOPDashboardAPI.getKPICardValue('visitors_today') },
+      { id: 'attractions', label: 'Open Attractions', subtext: 'Operational now', fetchSource: () => STOPDashboardAPI.getKPICardValue('open_attractions') },
+      { id: 'alerts', label: 'Active Risk Alerts', subtext: 'Currently active', fetchSource: () => STOPDashboardAPI.getKPICardValue('active_alerts') },
+      { id: 'complaints', label: 'Pending Complaints', subtext: 'Awaiting resolution', fetchSource: () => STOPDashboardAPI.getKPICardValue('pending_complaints') },
+      { id: 'businesses', label: 'Registered Businesses', subtext: 'Commercial licenses', fetchSource: () => STOPDashboardAPI.getKPICardValue('registered_businesses') }
     ];
 
     const container = $('#kpi-cards-container').empty();
     
     kpis.forEach(k => {
       try {
-        // 1. Instantiate Card
         const cardContainerId = `kpi-container-${k.id}`;
         container.append(`<div id="${cardContainerId}"></div>`);
         
         const card = new STOPComponents.KPICard(`#${cardContainerId}`, {
           id: k.id,
           label: k.label,
-          iconClass: k.iconClass,
-          iconSvg: k.iconSvg,
-          fetchSource: () => STOPDashboardAPI.getKPICardValue(k.cardName)
+          subtext: k.subtext,
+          fetchSource: k.fetchSource
         });
         
-        // Save reference
         this.widgets[`kpi_${k.id}`] = card;
-        
-        // 2. Initialize layout
         card.initialize();
-        
-        // 3. Load values asynchronously
         card.refresh();
       } catch (err) {
         console.error(`KPI Card ${k.id} initialization failed:`, err);
@@ -469,13 +585,16 @@ window.STOPDashboard = {
       this.widgets.maintenanceWidget = new STOPComponents.MaintenanceWidget('#maintenance-card-container', {
         fetchSource: () => Promise.all([
           STOPDashboardAPI.getKPICardValue('pending_maintenance'),
+          STOPDashboardAPI.getKPICardValue('progress_maintenance'),
           STOPDashboardAPI.getKPICardValue('completed_maintenance'),
-          STOPDashboardAPI.getKPICardValue('critical_maintenance')
-        ]).then(([pending, completed, critical]) => ({
+          STOPDashboardAPI.getKPICardValue('critical_maintenance'),
+          STOPDashboardAPI.getMaintenanceRequests(3)
+        ]).then(([pending, progress, completed, critical, requests]) => ({
           pending: pending,
-          progress: 0,
+          progress: progress,
           completed: completed,
-          critical: critical
+          critical: critical,
+          requests: requests
         }))
       });
       this.widgets.maintenanceWidget.initialize();
@@ -524,14 +643,14 @@ window.STOPDashboard = {
   // ============================================================
   loadDashboardCharts: function() {
     const chartList = [
-      { id: 'daily', title: 'Daily Visitor Trend', subtitle: 'Visitor Statistics', chartType: 'line', cardName: 'Daily Visitor Trend', container: '#charts-row-1' },
-      { id: 'monthly', title: 'Monthly Visitor Trend', subtitle: 'Visitor Statistics', chartType: 'bar', cardName: 'Monthly Visitor Trend', container: '#charts-row-1' },
-      { id: 'revenue', title: 'Revenue Trend', subtitle: 'Revenue generated (Lakhs)', chartType: 'line', cardName: 'revenue_trend', container: '#charts-row-1' },
-      { id: 'capacity', title: 'Capacity Utilization', subtitle: 'Attractions density index', chartType: 'doughnut', cardName: 'Capacity Utilization Chart', container: '#charts-row-1' },
-      { id: 'origin', title: 'Domestic vs International', subtitle: 'Visitors Origin Ratio', chartType: 'doughnut', cardName: 'Domestic vs International Visitors', container: '#charts-row-2' },
-      { id: 'complaints', title: 'Complaints Status', subtitle: 'Incident desk reports', chartType: 'bar', cardName: 'Complaint Status', container: '#charts-row-2' },
-      { id: 'maintenance', title: 'Maintenance Progression', subtitle: 'Work order statistics', chartType: 'doughnut', cardName: 'Maintenance Status', container: '#charts-row-2' },
-      { id: 'alerts', title: 'Alert Distribution', subtitle: 'Warning severity index', chartType: 'bar', cardName: 'Severity Distribution', container: '#charts-row-2' }
+      { id: 'daily', title: 'Daily Visitor Trend', subtitle: 'Visitor Statistics', chartType: 'line', cardName: 'Daily Visitor Trend', container: '#chart-parent-daily' },
+      // { id: 'monthly', title: 'Monthly Visitor Trend', subtitle: 'Visitor Statistics', chartType: 'bar', cardName: 'Monthly Visitor Trend', container: '#charts-row-1' },
+      // { id: 'revenue', title: 'Revenue Trend', subtitle: 'Revenue generated (Lakhs)', chartType: 'line', cardName: 'revenue_trend', container: '#charts-row-1' },
+      { id: 'capacity', title: 'Visitor Distribution by Attraction', subtitle: 'Total visitor counts', chartType: 'bar', cardName: 'Visitor Distribution by Attraction', container: '#chart-parent-capacity' }
+      // { id: 'origin', title: 'Domestic vs International', subtitle: 'Visitors Origin Ratio', chartType: 'doughnut', cardName: 'Domestic vs International Visitors', container: '#charts-row-2' },
+      // { id: 'complaints', title: 'Complaints Status', subtitle: 'Incident desk reports', chartType: 'bar', cardName: 'Complaint Status', container: '#charts-row-2' },
+      // { id: 'maintenance', title: 'Maintenance Progression', subtitle: 'Work order statistics', chartType: 'doughnut', cardName: 'Maintenance Status', container: '#charts-row-2' },
+      // { id: 'alerts', title: 'Alert Distribution', subtitle: 'Warning severity index', chartType: 'bar', cardName: 'Severity Distribution', container: '#charts-row-2' }
     ];
 
     chartList.forEach(c => {
@@ -568,15 +687,15 @@ window.STOPDashboard = {
     const datasets = [];
 
     // Support line & bar colors
-    const colors = chartType === 'bar' ? '#3B82F6' : '#2563EB';
+    const colors = chartType === 'bar' ? '#2563EB' : '#2563EB';
 
     if (result.datasets) {
       result.datasets.forEach(d => {
         datasets.push({
           label: d.name || '',
           data: d.values || [],
-          borderColor: '#1E3FAE',
-          backgroundColor: chartType === 'doughnut' ? ['#2563EB', '#E2E8F0', '#0EA5E9', '#EF4444'] : colors,
+          borderColor: '#2563EB',
+          backgroundColor: chartType === 'doughnut' ? ['#2563EB', '#16A34A', '#F59E0B', '#DC2626'] : colors,
           fill: chartType !== 'doughnut',
           borderWidth: 2,
           tension: 0.4
@@ -595,26 +714,44 @@ window.STOPDashboard = {
   // ============================================================
   loadWeatherWidget: function() {
     try {
-      // Configurable weather service provider: 'mock' (default), 'openweather', or 'imd'
-      const weatherProvider = 'mock'; 
+      const weatherProvider = 'open-meteo'; 
       
       this.widgets.weather = new STOPComponents.WeatherWidget('#weather-card-container', {
         provider: weatherProvider,
         fetchSource: () => {
-          return new Promise((resolve) => {
-            // TODO: Weather API dynamic calls
-            if (weatherProvider === 'mock') {
-              setTimeout(() => {
-                resolve({
-                  temp: 26,
-                  desc: 'Light monsoonal showers expected',
-                  humidity: 84,
-                  wind: 12,
-                  rainChance: 75
-                });
-              }, 500);
-            }
-          });
+          if (weatherProvider === 'mock') {
+            return Promise.resolve({
+              temp: 26,
+              desc: 'Light monsoonal showers expected',
+              humidity: 84,
+              wind: 12,
+              rainChance: 75
+            });
+          }
+          
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${STOP_CONFIG.latitude}&longitude=${STOP_CONFIG.longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&hourly=precipitation_probability&timezone=auto&forecast_days=1`;
+          
+          return fetch(url)
+            .then(res => {
+              if (!res.ok) throw new Error("HTTP error " + res.status);
+              return res.json();
+            })
+            .then(data => {
+              const currentHour = data.current && data.current.time 
+                ? parseInt(data.current.time.split('T')[1].split(':')[0], 10) 
+                : new Date().getHours();
+              const rainChance = (data.hourly && data.hourly.precipitation_probability) 
+                ? data.hourly.precipitation_probability[currentHour] || 0 
+                : 0;
+                
+              return {
+                temp: Math.round(data.current.temperature_2m),
+                desc: getWeatherDescription(data.current.weather_code),
+                humidity: data.current.relative_humidity_2m,
+                wind: Math.round(data.current.wind_speed_10m),
+                rainChance: rainChance
+              };
+            });
         }
       });
 

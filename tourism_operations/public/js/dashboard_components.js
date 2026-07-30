@@ -33,7 +33,7 @@ class BaseComponent {
     this.state.data = data;
     this.state.isLoading = false;
     this.state.isError = false;
-    this.state.isEmpty = !data || (Array.isArray(data) && data.length === 0);
+    this.state.isEmpty = (data === null || data === undefined || data === "") || (Array.isArray(data) && data.length === 0);
     
     if (this.state.isEmpty) {
       this.renderEmpty();
@@ -85,21 +85,13 @@ class BaseComponent {
 // ============================================================
 class KPICard extends BaseComponent {
   renderSkeleton() {
-    const iconClass = this.options.iconClass || 'i-blue';
     const label = this.options.label || 'Indicator';
+    const subtext = this.options.subtext || 'Operational Connected';
     const html = `
       <div class="kpi-card" id="kpi-card-${this.options.id}">
-        <div class="kpi-top">
-          <div class="kpi-icon ${iconClass}">
-            ${this.options.iconSvg}
-          </div>
-          <span class="kpi-status" style="background:var(--text-faint)"></span>
-        </div>
-        <div class="kpi-value-container">
-          <div class="kpi-value">--</div>
-          <div class="kpi-label">${label}</div>
-        </div>
-        <div class="kpi-waiting-text">Waiting for data...</div>
+        <div class="kpi-label">${label.toUpperCase()}</div>
+        <div class="kpi-value">--</div>
+        <div class="kpi-waiting-text">${subtext}</div>
       </div>
     `;
     this.container.append(html);
@@ -107,31 +99,23 @@ class KPICard extends BaseComponent {
   }
 
   renderLoading() {
-    if (!this.cardEl) return;
-    this.cardEl.find('.kpi-status').css('background', 'var(--text-faint)');
-    this.cardEl.find('.kpi-waiting-text').text('Loading...');
+    // Subtext preserved
   }
 
   renderContent(data) {
     if (!this.cardEl) return;
     const value = (data !== null && data !== undefined) ? data : '--';
     this.cardEl.find('.kpi-value').text(value);
-    this.cardEl.find('.kpi-status').css('background', 'var(--success)');
-    this.cardEl.find('.kpi-waiting-text').text('Operational Connected');
   }
 
   renderEmpty() {
     if (!this.cardEl) return;
     this.cardEl.find('.kpi-value').text('--');
-    this.cardEl.find('.kpi-status').css('background', 'var(--warning)');
-    this.cardEl.find('.kpi-waiting-text').text('Data unavailable');
   }
 
   renderError(err) {
     if (!this.cardEl) return;
     this.cardEl.find('.kpi-value').text('ERR');
-    this.cardEl.find('.kpi-status').css('background', 'var(--danger)');
-    this.cardEl.find('.kpi-waiting-text').text('Connection offline');
   }
 }
 window.STOPComponents.KPICard = KPICard;
@@ -170,17 +154,29 @@ class ChartWidget extends BaseComponent {
     this.cardEl.find('.backend-overlay-subtitle').text('Fetching data series...');
   }
 
+  render(data) {
+    this.state.data = data;
+    this.state.isLoading = false;
+    this.state.isError = false;
+    
+    const hasDatasets = data && data.datasets && data.datasets.length > 0;
+    const hasValues = hasDatasets && data.datasets.some(d => d.data && d.data.length > 0);
+    this.state.isEmpty = !hasValues;
+    
+    if (this.state.isEmpty) {
+      this.renderEmpty();
+    } else {
+      this.renderContent(data);
+    }
+  }
+
   renderContent(data) {
     if (!this.cardEl) return;
-    
-    // Hide overlay
     this.cardEl.find('.backend-overlay').fadeOut(300);
     
-    // Render Chart.js
     const ctx = document.getElementById(this.canvasId);
     if (!ctx) return;
     
-    // Clear old chart instances if any
     const existingChart = Chart.getChart(this.canvasId);
     if (existingChart) {
       existingChart.destroy();
@@ -192,13 +188,11 @@ class ChartWidget extends BaseComponent {
         labels: data.labels || [],
         datasets: data.datasets || []
       },
-      options: this.options.chartOptions || {
+      options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { display: false } },
-        scales: {
-          x: { grid: { display: false } },
-          y: { grid: { color: '#F1F5F9' }, ticks: { maxTicksLimit: 4 } }
+        plugins: {
+          legend: { display: this.options.chartType === 'doughnut' }
         }
       }
     });
@@ -206,16 +200,18 @@ class ChartWidget extends BaseComponent {
 
   renderEmpty() {
     if (!this.cardEl) return;
-    this.cardEl.find('.backend-overlay').fadeIn(100);
-    this.cardEl.find('.backend-overlay-title').text('Data unavailable');
-    this.cardEl.find('.backend-overlay-subtitle').text('No entries logged in system');
+    this.cardEl.find('.backend-overlay').show();
+    this.cardEl.find('.backend-overlay-title').text('No data available');
+    this.cardEl.find('.backend-overlay-subtitle').text(
+      this.options.id === 'daily' ? 'No visitor statistics available yet.' : 'No capacity data available yet.'
+    );
   }
 
   renderError(err) {
     if (!this.cardEl) return;
-    this.cardEl.find('.backend-overlay').fadeIn(100);
+    this.cardEl.find('.backend-overlay').show();
     this.cardEl.find('.backend-overlay-title').text('Connection Error');
-    this.cardEl.find('.backend-overlay-subtitle').text('Failed to query database aggregates');
+    this.cardEl.find('.backend-overlay-subtitle').text('Data series temporarily unavailable');
   }
 }
 window.STOPComponents.ChartWidget = ChartWidget;
@@ -480,25 +476,18 @@ class MaintenanceWidget extends BaseComponent {
           <div class="mt-bar"><span style="width: 0%; background: var(--danger)"></span></div>
         </div>
       </div>
-      <div class="maintenance-task-items" style="margin-top: 20px; display: flex; flex-direction: column; gap: 12px;">
-        <div class="flex justify-between align-center" style="font-size: 13px;">
-          <span>Viewpoint safety railing repair</span>
-          <span class="tag high">Critical Checkpoint</span>
-        </div>
-        <div class="flex justify-between align-center" style="font-size: 13px;">
-          <span>Forest trail pathway lighting</span>
-          <span class="tag progress">In Progress</span>
-        </div>
-        <div class="flex justify-between align-center" style="font-size: 13px;">
-          <span>Water jetty boarding deck restoration</span>
-          <span class="tag open">Waiting Allocation</span>
-        </div>
-        <div style="font-size: 11px; text-align: center; color: var(--text-faint); margin-top: 8px;" id="mt-foot-text">
-          Maintenance scheduling waiting for real asset data sync.
-        </div>
+      <div class="maintenance-task-items" id="maintenance-task-list" style="margin-top: 20px; display: flex; flex-direction: column; gap: 12px;">
+        <div style="text-align: center; padding: 10px; color: var(--text-faint); font-size: 13px;">Loading maintenance orders...</div>
+      </div>
+      <div style="font-size: 11px; text-align: center; color: var(--text-faint); margin-top: 15px;" id="mt-foot-text">
+        Waiting for maintenance logs sync...
       </div>
     `;
     this.container.html(html);
+  }
+
+  renderLoading() {
+    this.container.find('.card-sub').text('Refreshing maintenance status...');
   }
 
   renderContent(data) {
@@ -506,24 +495,44 @@ class MaintenanceWidget extends BaseComponent {
     const progress = data.progress || 0;
     const completed = data.completed || 0;
     const critical = data.critical || 0;
-    const total = pending + progress + completed + critical || 1;
+    const total = pending + progress + completed + critical || 0;
 
     this.container.find('#mt-val-pending').text(pending);
-    this.container.find('#mt-val-pending').parent().find('.mt-bar span').css('width', `${(pending / total) * 100}%`);
+    this.container.find('#mt-val-pending').parent().find('.mt-bar span').css('width', `${total > 0 ? (pending / total) * 100 : 0}%`);
     
     this.container.find('#mt-val-progress').text(progress);
-    this.container.find('#mt-val-progress').parent().find('.mt-bar span').css('width', `${(progress / total) * 100}%`);
+    this.container.find('#mt-val-progress').parent().find('.mt-bar span').css('width', `${total > 0 ? (progress / total) * 100 : 0}%`);
 
     this.container.find('#mt-val-completed').text(completed);
-    this.container.find('#mt-val-completed').parent().find('.mt-bar span').css('width', `${(completed / total) * 100}%`);
+    this.container.find('#mt-val-completed').parent().find('.mt-bar span').css('width', `${total > 0 ? (completed / total) * 100 : 0}%`);
 
     this.container.find('#mt-val-critical').text(critical);
-    this.container.find('#mt-val-critical').parent().find('.mt-bar span').css('width', `${(critical / total) * 100}%`);
+    this.container.find('#mt-val-critical').parent().find('.mt-bar span').css('width', `${total > 0 ? (critical / total) * 100 : 0}%`);
     
     this.container.find('#mt-foot-text').text(`Total of ${total} active maintenance orders tracked`);
+
+    const requests = data.requests || [];
+    let itemsHtml = '';
+    if (requests.length === 0) {
+      itemsHtml = '<div style="text-align: center; padding: 10px; color: var(--text-faint); font-size: 13px;">No maintenance requests recorded.</div>';
+    } else {
+      requests.forEach(r => {
+        let tagClass = 'open';
+        if (r.status === 'Completed') tagClass = 'completed';
+        else if (r.status === 'In Progress') tagClass = 'progress';
+        else if (r.priority === 'Critical') tagClass = 'high';
+        
+        itemsHtml += `
+          <div class="flex justify-between align-center" style="font-size: 13px;">
+            <span>${r.maintenance_title}</span>
+            <span class="tag ${tagClass}">${r.status} (${r.priority})</span>
+          </div>
+        `;
+      });
+    }
+    this.container.find('#maintenance-task-list').html(itemsHtml);
   }
 }
-window.STOPComponents.MaintenanceWidget = MaintenanceWidget;
 
 // ============================================================
 // 8. EMERGENCY ALERTS COMPONENT
@@ -609,6 +618,10 @@ class BusinessWidget extends BaseComponent {
     this.container.html(html);
   }
 
+  renderLoading() {
+    this.container.find('.card-sub').text('Loading businesses...');
+  }
+
   renderContent(data) {
     let rows = '';
     const categories = [
@@ -667,34 +680,57 @@ class WeatherWidget extends BaseComponent {
     this.container.html(html);
   }
 
+  renderLoading() {
+    this.container.find('.card-sub').text('Fetching latest climate readings...');
+  }
+
+  initialize() {
+    super.initialize();
+    this.container.off('click', '#connect-weather-api-btn').on('click', '#connect-weather-api-btn', () => {
+      this.refresh();
+    });
+  }
+
   renderContent(data) {
-    if (this.options.provider === 'mock') {
-      const html = `
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <div style="font-size:36px; font-weight:700; font-family:var(--font-display);">${data.temp}°C</div>
-            <div style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">${data.desc}</div>
-          </div>
-          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6"><path d="M17 18a4 4 0 0 0 0-8 5 5 0 0 0-9.6-1.5A4.5 4.5 0 0 0 7.5 18H17z"/><path d="M9 21l-1 2M13 21l-1 2M17 21l-1 2"/></svg>
+    const html = `
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-size:36px; font-weight:700; font-family:var(--font-display);">${data.temp}°C</div>
+          <div style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">${data.desc}</div>
         </div>
-        <div class="mt-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 15px; text-align: center;">
-          <div style="border: 1px solid var(--border-color-soft); padding: 8px; border-radius:var(--radius-sm);">
-            <div style="font-weight:700; font-size:14px;">${data.humidity}%</div>
-            <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">Humidity</div>
-          </div>
-          <div style="border: 1px solid var(--border-color-soft); padding: 8px; border-radius:var(--radius-sm);">
-            <div style="font-weight:700; font-size:14px;">${data.wind} km/h</div>
-            <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">Wind</div>
-          </div>
-          <div style="border: 1px solid var(--border-color-soft); padding: 8px; border-radius:var(--radius-sm);">
-            <div style="font-weight:700; font-size:14px;">${data.rainChance}%</div>
-            <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">Rain Chance</div>
-          </div>
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6"><path d="M17 18a4 4 0 0 0 0-8 5 5 0 0 0-9.6-1.5A4.5 4.5 0 0 0 7.5 18H17z"/><path d="M9 21l-1 2M13 21l-1 2M17 21l-1 2"/></svg>
+      </div>
+      <div class="mt-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 15px; text-align: center;">
+        <div style="border: 1px solid var(--border-color-soft); padding: 8px; border-radius:var(--radius-sm);">
+          <div style="font-weight:700; font-size:14px;">${data.humidity}%</div>
+          <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">Humidity</div>
         </div>
-      `;
-      this.container.find('#weather-details-card').replaceWith(`<div style="margin-top:10px;" id="weather-details-card">${html}</div>`);
-      this.container.find('.card-sub').text('Status: Active (Configured Weather Feed Provider)');
-    }
+        <div style="border: 1px solid var(--border-color-soft); padding: 8px; border-radius:var(--radius-sm);">
+          <div style="font-weight:700; font-size:14px;">${data.wind} km/h</div>
+          <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">Wind</div>
+        </div>
+        <div style="border: 1px solid var(--border-color-soft); padding: 8px; border-radius:var(--radius-sm);">
+          <div style="font-weight:700; font-size:14px;">${data.rainChance}%</div>
+          <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">Rain Chance</div>
+        </div>
+      </div>
+    `;
+    this.container.find('#weather-details-card').replaceWith(`<div style="margin-top:10px;" id="weather-details-card">${html}</div>`);
+    this.container.find('.card-sub').text('Status: Active (Configured Live Weather Feed)');
+  }
+
+  renderError(err) {
+    const html = `
+      <div class="weather-disconnected-card" id="weather-details-card" style="padding: 20px; text-align: center;">
+        <div class="weather-disconnected-title" style="color: var(--danger); font-weight: 600;">Weather data temporarily unavailable</div>
+        <div class="weather-disconnected-desc" style="font-size: 11px; margin-top: 4px; color: var(--text-muted);">Failed to fetch live forecast. Please check connection.</div>
+        <button class="weather-connect-btn" id="connect-weather-api-btn" style="margin-top: 10px;">
+          Retry
+        </button>
+      </div>
+    `;
+    this.container.find('#weather-details-card').replaceWith(html);
+    this.container.find('.card-sub').text('Sensor offline');
   }
 }
 window.STOPComponents.WeatherWidget = WeatherWidget;

@@ -155,3 +155,12 @@ frappe.pages['stop-dashboard'].on_page_load = function(wrapper) {
     });
   });
 };
+
+frappe.pages['stop-dashboard'].on_page_show = function(wrapper) {
+  console.log("STOP dashboard page shown");
+  if (window.STOPDashboard && window.STOPDashboard.widgets && window.STOPDashboard.widgets.map) {
+    if (typeof window.STOPDashboard.widgets.map.resize === 'function') {
+      window.STOPDashboard.widgets.map.resize();
+    }
+  }
+};
